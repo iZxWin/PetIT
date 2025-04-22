@@ -54,6 +54,14 @@ void loop() {
     // Sensor readings may also be up to 2 seconds 'old' (its a very slow sensor)
 
     if (!dht.readTempAndHumidity(temp_hum_val)) {
+        // Display temperature on screen
+        tft.fillScreen(TFT_BLACK);                // Clear screen for update
+        tft.setCursor(20, 60);                    // Set text position
+        tft.print("Temp: ");
+        tft.print(temp_hum_val[1]);
+        tft.println(" C");
+
+
         debug.print("Temperature: ");
         debug.print(temp_hum_val[0]); // Temperature in Celsiuss
         
