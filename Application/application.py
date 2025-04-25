@@ -98,6 +98,10 @@ def focus_timer():
     timer_15.configure(fg_color="royalblue3", hover_color="royalblue4", text_color="black", font=("Arial", 20, "bold"))
     timer_15.place(x=130, y=200)
 
+    timer_30 = ctk.CTkButton(main_frame, text="30 Min", command=lambda: start_timer(30), width=130, height=100)
+    timer_30.configure(fg_color="royalblue3", hover_color="royalblue4", text_color="black", font=("Arial", 20, "bold"))
+    timer_30.place(x=360, y=200)
+
     back_button = ctk.CTkButton(main_frame, text="Back", command=main_menu, width=150)
     back_button.place(x=350, y=400)
 
