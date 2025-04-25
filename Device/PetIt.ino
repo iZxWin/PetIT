@@ -1,55 +1,66 @@
 #include <TFT_eSPI.h>   // LCD display library
+#include "Grove_Temperature_And_Humidity_Sensor.h"
 
 TFT_eSPI tft;           // Create LCD object
 
-// Demo code for Grove - Temperature Sensor V1.1/1.2
-// Loovee @ 2015-8-26
-
-#include <math.h>
-
-const int B = 4275000;            // B value of the thermistor
-const int R0 = 100000;            // R0 = 100k
-const int pinTempSensor = A1;     // Grove - Temperature Sensor connect to A0
+#define DHTTYPE DHT11   // DHT 11
+#define DHTPIN 2     // what pin we're connected to（DHT10 and DHT20 don't need define it）
+DHT dht(DHTPIN, DHTTYPE);   //   DHT11 DHT21 DHT22
+//DHT dht(DHTTYPE);         //   DHT10 DHT20 don't need to define Pin
 
 #if defined(ARDUINO_ARCH_AVR)
-#define debug  Serial
+    #define debug  Serial
+
 #elif defined(ARDUINO_ARCH_SAMD) ||  defined(ARDUINO_ARCH_SAM)
-#define debug  SerialUSB
+#ifdef SerialUSB
+    #define debug  SerialUSB
 #else
-#define debug  Serial
+    #define debug  Serial
+#endif
+#else
+    #define debug  Serial
 #endif
 
-void setup()
-{
-    Serial.begin(9600);
-
-	// Initialize LCD
+void setup() {
+    // Initialize LCD
   	tft.begin();
-  	tft.setRotation(3);              // Adjust based on preferred orientation
-  	tft.fillScreen(TFT_BLACK);       // Clear screen
-  	tft.setTextColor(TFT_WHITE);     // White text
-  	tft.setTextSize(2);              // Medium size text
+  	tft.setRotation(3);              
+  	tft.fillScreen(TFT_BLACK);       //set background color
+  	tft.setTextColor(TFT_WHITE);     
+  	tft.setTextSize(2);              
+
+    debug.begin(115200);
+    debug.println("DHTxx test!");
+    Wire.begin();
+
+
+    // pinMode(PIN_GROVE_POWER, OUTPUT);
+    // digitalWrite(PIN_GROVE_POWER, 1);
+
+    dht.begin();
 }
 
-void loop()
-{
-    int a = analogRead(pinTempSensor);
+void loop() {
+    float temp_hum_val[2] = {0};
+    // Reading temperature or humidity takes about 250 milliseconds!
+    // Sensor readings may also be up to 2 seconds 'old' (its a very slow sensor)
 
-    float R = 1023.0/a-1.0;
-    R = R0*R;
+    if (!dht.readTempAndHumidity(temp_hum_val)) {
+        // Display temperature on screen
+        tft.fillScreen(TFT_BLACK);                // Clear screen for update
+        tft.setCursor(20, 60);                    // Set text position
+        tft.print("Temp: ");
+        tft.print(temp_hum_val[1]);
+        tft.println(" C");
 
-    float temperature = 1.0/(log(R/R0)/B+1/298.15)-273.15; // convert to temperature via datasheet
+        // Display temperature on serial monitor for debugging
+        debug.print("Temperature: ");
+        debug.print(temp_hum_val[0]); // Temperature in Celsiuss
+        
 
-    Serial.print("temperature = ");
-    Serial.println(temperature);
+    } else {
+        debug.println("Failed to get temprature and humidity value.");
+    }
 
-    // Display temperature on screen
-    tft.fillScreen(TFT_BLACK);                // Clear screen for update
-    tft.setCursor(20, 60);                    // Set text position
-    tft.print("Temp: ");
-    tft.print(temperature);
-    tft.println(" C");
-
-  delay(2000);  // Wait 2 seconds
+    delay(1500);
 }
-
