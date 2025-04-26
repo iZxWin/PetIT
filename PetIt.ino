@@ -6,7 +6,7 @@
 
 TFT_eSPI tft;           // Create LCD object
 
-// WiFi credentials (each member shall replace the following 2 lines with their own network credentials)
+// WiFi credentials (each member shall replace the following 2 lines values with their own network credentials)
 const char* ssid = "RefreX"; 
 const char* password = "omar1234";
 
