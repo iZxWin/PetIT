@@ -1,5 +1,7 @@
 # Here lies the code for the application
 import customtkinter as ctk
+from mqtt_sub import start_mqtt, temperature_data, humidity_data  # Import MQTT functions and variables
+import time  # For polling MQTT data
 
 WIDTH = 800
 HEIGHT = 500
@@ -109,13 +111,43 @@ def focus_timer():
     back_button = ctk.CTkButton(main_frame, text="Back", command=main_menu, width=150)
     back_button.place(x=350, y=400)
 
+def display_temperature():
+    clear_main_frame()
+    label = ctk.CTkLabel(main_frame, text="Fetching Temperature...", font=("Helvetica", 25, "bold"), text_color="black")
+    label.place(x=250, y=200)
+    root.update()
+
+    # Poll for temperature data
+    for _ in range(10):  # Retry for 10 seconds
+        if temperature_data is not None:
+            label.configure(text=f"Temperature: {temperature_data}°C")
+            return
+        time.sleep(1)
+    
+    label.configure(text="Failed to fetch temperature.")
+
+def display_humidity():
+    clear_main_frame()
+    label = ctk.CTkLabel(main_frame, text="Fetching Humidity...", font=("Helvetica", 25, "bold"), text_color="black")
+    label.place(x=250, y=200)
+    root.update()
+    # Poll for humidity data
+    for _ in range(10):  # Retry for 10 seconds
+        if humidity_data is not None:
+            label.configure(text=f"Humidity: {humidity_data}%")
+            return
+        time.sleep(1)
+    
+    label.configure(text="Failed to fetch humidity.")
+
+
 def temperature_button():
-    temperatureBt = ctk.CTkButton(main_frame, text="Temperature", command=lambda: print("Temperature clicked!"), width=300, height=100, corner_radius=10)
+    temperatureBt = ctk.CTkButton(main_frame, text="Temperature", command=display_temperature, width=300, height=100, corner_radius=10)
     temperatureBt.configure(fg_color="royalblue3", hover_color="royalblue4", text_color="black", font=("Arial", 20, "bold"))
     temperatureBt.place(x=280, y=100)
 
 def humidity_button():
-    humidityBt = ctk.CTkButton(main_frame, text="Humidity", command=lambda: print("Humidity clicked!"), width=300, height=100, corner_radius=10)
+    humidityBt = ctk.CTkButton(main_frame, text="Humidity", command=display_humidity, width=300, height=100, corner_radius=10)
     humidityBt.configure(fg_color="royalblue3", hover_color="royalblue4", text_color="black", font=("Arial", 20, "bold"))
     humidityBt.place(x=280, y=230)
     
@@ -134,6 +166,7 @@ def main_menu():
     focus_timer_button()
 
 def main():
+    start_mqtt()  # Start the MQTT client
     main_menu()
     root.mainloop()
 
