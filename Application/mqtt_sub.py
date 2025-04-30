@@ -1,0 +1,36 @@
+import paho.mqtt.client as mqtt
+
+mqtt_broker = "test.mosquitto.org"
+mqtt_port = 1883
+mqtt_topic_temp = "petit/sensor/temp"
+mqtt_topic_humidity = "petit/sensor/humidity"
+
+#Shared variables for temperature and humidity
+temperature_data = None
+humidity_data = None
+
+#create MQTT client
+mqtt_client = mqtt.Client()
+
+def on_connect(client, userdata, flags, rc):
+    print("Connected with result code " + str(rc))
+    client.subscribe(mqtt_topic_temp)
+    client.subscribe(mqtt_topic_humidity)
+
+def on_message(client, userdata, msg):
+    global temperature_data, humidity_data
+    payload = msg.payload.decode()
+    print(f"Received from {msg.topic}: {payload}")
+    
+    if msg.topic == mqtt_topic_temp:
+        temperature_data = payload
+    elif msg.topic == mqtt_topic_humidity:
+        humidity_data = payload
+
+# Assign callbacks
+mqtt_client.on_connect = on_connect
+mqtt_client.on_message = on_message
+
+def start_mqtt():
+    mqtt_client.connect(mqtt_broker, mqtt_port, 60)
+    mqtt_client.loop_start()  # Non-blocking loop
