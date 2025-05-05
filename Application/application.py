@@ -165,8 +165,6 @@ def task_manager_button():
     task_manager_button.configure(fg_color="royalblue3", hover_color="royalblue4", text_color="black", font=("Arial", 20, "bold"))
     task_manager_button.place(x=280, y=480)
     
-# Global tasks list
-tasks = []
 
 def add_task(task_text, task_entry, error_label, task_list_frame):
     task_text = task_text.strip()
@@ -182,6 +180,11 @@ def add_task(task_text, task_entry, error_label, task_list_frame):
 
 def delete_task(task, task_list_frame):
     tasks.remove(task)
+    refresh_task_list(task_list_frame)
+
+def mark_completed(task, task_list_frame):
+    tasks.remove(task)
+    completed_tasks.append(task)
     refresh_task_list(task_list_frame)
 
 def refresh_task_list(task_list_frame):
