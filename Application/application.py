@@ -144,6 +144,7 @@ def display_humidity():
     # Poll for humidity data
     for _ in range(10):  # Retry for 10 seconds
         if humidity_data is not None:
+            progress_bar.set(humidity_data / 100)
             label.configure(text=f"Humidity: {humidity_data}%")
             return
         time.sleep(1)
