@@ -86,6 +86,30 @@ You can also document commands to lint the code or run tests. These steps help t
 ## Authors and acknowledgment
 Show your appreciation to those who have contributed to the project.
 
+1. Amil Misra - Developer
+2. Miguel Rotunno - Developer
+3. Omar Moussa - Developer and scrum master
+4. Shohil Balaji - Developer
+5. Leonard Blomdhal - Developer
+
+Acknowledgments:
+
+We would like to express our sincere gratitude to the people and tools that supported the development of this project:
+
+Prof. Chih-Hong Cheng for his guidance, insightful lectures, and continuous support throughout the course.
+
+Julia and Karl, our teaching assistants, for their patience, detailed feedback, and hands-on help during lab sessions and office hours.
+
+The developers and maintainers of CustomTkinter, which greatly improved our user interface design.
+
+The Arduino IDE team and community for providing a robust and accessible platform for hardware programming.
+
+The team behind the Wio Terminal, whose documentation and examples were invaluable.
+
+ChatGPT by OpenAI, for assisting us in code explanations, debugging, and providing project planning suggestions throughout the development process.
+
+This project wouldn't have been possible without the collective effort of educators, open-source contributors, and AI tools. Thank you!
+
 ## License
 For open source projects, say how it is licensed.
 
