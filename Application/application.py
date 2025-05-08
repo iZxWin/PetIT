@@ -134,10 +134,17 @@ def display_humidity():
     clear_main_frame()
     label = ctk.CTkLabel(main_frame, text="Fetching Humidity...", font=("Helvetica", 25, "bold"), text_color="black")
     label.place(x=250, y=200)
+
+    # Creates the bar, displays it, and starts with it empty. 
+    progress_bar = ctk.CTkProgressBar(main_frame, width=300, height=30, corner_radius=10)
+    progress_bar.place(x=200, y=220)
+    progress_bar.set(0)  
+
     root.update()
     # Poll for humidity data
     for _ in range(10):  # Retry for 10 seconds
         if humidity_data is not None:
+            progress_bar.set(humidity_data / 100)
             label.configure(text=f"Humidity: {humidity_data}%")
             return
         time.sleep(1)
