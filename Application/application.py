@@ -1,6 +1,6 @@
 # Here lies the code for the application
 import customtkinter as ctk
-from Application.mqtt_sub import start_mqtt, temperature_data, humidity_data  # Import MQTT functions and variables
+from mqtt_sub import start_mqtt, get_temperature_data, get_humidity_data  # Import MQTT functions and variables
 import time  # For polling MQTT data
 
 WIDTH = 800
@@ -22,6 +22,7 @@ timer_id = None
 tasks = []  
 completed_tasks = []  #Implement this later
 
+# Code for the focus session timer functionality
 def pause_timer():
     global timer_running, timer_id
     if timer_running:
@@ -115,20 +116,28 @@ def focus_timer():
     back_button = ctk.CTkButton(main_frame, text="Back", command=main_menu, width=150)
     back_button.place(x=350, y=400)
 
+
+# Code for the temperature and humidity display functionality
 def display_temperature():
+    """Display the latest temperature data and update it continuously."""
     clear_main_frame()
     label = ctk.CTkLabel(main_frame, text="Fetching Temperature...", font=("Helvetica", 25, "bold"), text_color="black")
     label.place(x=250, y=200)
-    root.update()
 
-    # Poll for temperature data
-    for _ in range(10):  # Retry for 10 seconds
-        if temperature_data is not None:
-            label.configure(text=f"Temperature: {temperature_data}°C")
-            return
-        time.sleep(1)
-    
-    label.configure(text="Failed to fetch temperature.")
+    def update_temperature():
+        """Fetch and update the temperature data on the label."""
+        current_temp = get_temperature_data()
+        if current_temp is not None:
+            label.configure(text=f"Temperature: {current_temp}°C")
+        else:
+            label.configure(text="Temperature data not available.")
+        root.after(1000, update_temperature)  # Schedule the next update after 1 second
+
+    update_temperature()  # Start the continuous update loop
+
+    # Back button to return to the main menu
+    back_button = ctk.CTkButton(main_frame, text="Back", command=main_menu, width=150)
+    back_button.place(x=330, y=400)
 
 def display_humidity():
     clear_main_frame()

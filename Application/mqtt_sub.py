@@ -31,6 +31,12 @@ def on_message(client, userdata, msg):
 mqtt_client.on_connect = on_connect
 mqtt_client.on_message = on_message
 
+def get_temperature_data():
+    return temperature_data
+
+def get_humidity_data():
+    return humidity_data
+
 def start_mqtt():
     mqtt_client.connect(mqtt_broker, mqtt_port, 60)
     mqtt_client.loop_start()  # Non-blocking loop
