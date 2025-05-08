@@ -4,7 +4,7 @@ from Application.mqtt_sub import start_mqtt, temperature_data, humidity_data  # 
 import time  # For polling MQTT data
 
 WIDTH = 800
-HEIGHT = 500
+HEIGHT = 600
 
 root = ctk.CTk()
 root.geometry(f"{WIDTH}x{HEIGHT}")
@@ -17,6 +17,10 @@ timer_running = False
 time_left = 0
 timer_display = None
 timer_id = None
+
+#The task manager's global variables
+tasks = []  
+completed_tasks = []  #Implement this later
 
 def pause_timer():
     global timer_running, timer_id
@@ -140,7 +144,7 @@ def display_humidity():
     
     label.configure(text="Failed to fetch humidity.")
 
-
+#buttons for the main menu
 def temperature_button():
     temperatureBt = ctk.CTkButton(main_frame, text="Temperature", command=display_temperature, width=300, height=100, corner_radius=10)
     temperatureBt.configure(fg_color="royalblue3", hover_color="royalblue4", text_color="black", font=("Arial", 20, "bold"))
@@ -155,6 +159,72 @@ def focus_timer_button():
     focusBt = ctk.CTkButton(main_frame, text="Focus Timer", command=focus_timer, width=300, height=100, corner_radius=10)
     focusBt.configure(fg_color="royalblue3", hover_color="royalblue4", text_color="black", font=("Arial", 20, "bold"))
     focusBt.place(x=280, y=360)
+
+def task_manager_button():
+    task_manager_button = ctk.CTkButton(main_frame, text="Task Manager", command=task_manager, width=300, height=100, corner_radius=10)
+    task_manager_button.configure(fg_color="royalblue3", hover_color="royalblue4", text_color="black", font=("Arial", 20, "bold"))
+    task_manager_button.place(x=280, y=480)
+    
+
+def add_task(task_text, task_entry, error_label, task_list_frame):
+    task_text = task_text.strip()
+    if not task_text: #if the input bar is empty 
+        error_label.configure(text="Please enter a task.")
+    elif len(task_text) > 150: #if the input in larger that 150 Issue: #3.2
+        error_label.configure(text="Task must be 150 characters or less.")
+    else:
+        tasks.append(task_text)
+        task_entry.delete(0, "end")  
+        error_label.configure(text="") #clear the input
+        refresh_task_list(task_list_frame)
+
+def delete_task(task, task_list_frame):
+    tasks.remove(task)
+    refresh_task_list(task_list_frame)
+
+def mark_completed(task, task_list_frame):
+    tasks.remove(task)
+    completed_tasks.append(task)
+    refresh_task_list(task_list_frame)
+
+def refresh_task_list(task_list_frame):
+    for widget in task_list_frame.winfo_children():  
+        widget.destroy()
+
+    for task in tasks:  
+        task_label = ctk.CTkLabel(task_list_frame, text=task, text_color="black", anchor="w")  #display them again
+        task_label.grid(row=tasks.index(task), column=0, padx=5, pady=5, sticky="w")
+
+        delete_button = ctk.CTkButton(task_list_frame, text="Delete", width=100, command=lambda t=task: delete_task(t, task_list_frame), fg_color="#802121")  #creating the delete button with specifications
+        delete_button.grid(row=tasks.index(task), column=1, padx=5)
+
+def task_manager():
+    clear_main_frame()
+
+    # Header
+    title = ctk.CTkLabel(main_frame, text="Task Manager", font=("Helvetica", 25, "bold"), text_color="black")
+    title.place(x=330, y=30)
+
+    # Input
+    task_entry = ctk.CTkEntry(main_frame, placeholder_text="Enter task (max 150 chars)", width=400)
+    task_entry.place(x=200, y=80)
+
+    error_label = ctk.CTkLabel(main_frame, text="", text_color="red")
+    error_label.place(x=200, y=115)
+
+    add_button = ctk.CTkButton(main_frame, text="+", width=50, command=lambda: add_task(task_entry.get(), task_entry, error_label, task_list_frame))
+    add_button.place(x=620, y=80)
+
+    # Task List
+    task_list_frame = ctk.CTkFrame(main_frame, fg_color="white", width=600, height=300)
+    task_list_frame.place(x=100, y=150)
+
+    refresh_task_list(task_list_frame)
+
+    # Back Button
+    back_button = ctk.CTkButton(main_frame, text="Back", command=main_menu, width=150)
+    back_button.place(x=330, y=470)
+
     
 def main_menu():
     clear_main_frame()
@@ -164,6 +234,8 @@ def main_menu():
     temperature_button()
     humidity_button()
     focus_timer_button()
+    task_manager_button()
+
 
 def main():
     start_mqtt()  # Start the MQTT client
