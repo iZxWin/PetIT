@@ -140,25 +140,25 @@ def display_temperature():
     back_button.place(x=330, y=400)
 
 def display_humidity():
+    """Display the latest humidity data and update it continuously."""
     clear_main_frame()
     label = ctk.CTkLabel(main_frame, text="Fetching Humidity...", font=("Helvetica", 25, "bold"), text_color="black")
     label.place(x=250, y=200)
 
-    # Creates the bar, displays it, and starts with it empty. 
-    progress_bar = ctk.CTkProgressBar(main_frame, width=300, height=30, corner_radius=10)
-    progress_bar.place(x=200, y=220)
-    progress_bar.set(0)  
+    def update_humidity():
+        """Fetch and update the humidity data on the label."""
+        current_humidity = get_humidity_data()
+        if current_humidity is not None:
+            label.configure(text=f"Humidity {current_humidity}%")
+        else:
+            label.configure(text="Humidity data not available.")
+        root.after(1000, update_humidity)  # Schedule the next update after 1 second
 
-    root.update()
-    # Poll for humidity data
-    for _ in range(10):  # Retry for 10 seconds
-        if humidity_data is not None:
-            progress_bar.set(humidity_data / 100)
-            label.configure(text=f"Humidity: {humidity_data}%")
-            return
-        time.sleep(1)
-    
-    label.configure(text="Failed to fetch humidity.")
+    update_humidity()  # Start the continuous update loop
+
+    # Back button to return to the main menu
+    back_button = ctk.CTkButton(main_frame, text="Back", command=main_menu, width=150)
+    back_button.place(x=330, y=400)
 
 #buttons for the main menu
 def temperature_button():
