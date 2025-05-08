@@ -140,18 +140,18 @@ def display_temperature():
     back_button.place(x=330, y=400)
 
 def display_humidity():
-    """Display the latest temperature data and update it continuously."""
+    """Display the latest humidity data and update it continuously."""
     clear_main_frame()
     label = ctk.CTkLabel(main_frame, text="Fetching Humidity...", font=("Helvetica", 25, "bold"), text_color="black")
     label.place(x=250, y=200)
 
     def update_humidity():
-        """Fetch and update the temperature data on the label."""
+        """Fetch and update the humidity data on the label."""
         current_humidity = get_humidity_data()
         if current_humidity is not None:
-            label.configure(text=f"Temperature: {current_humidity}°C")
+            label.configure(text=f"Humidity {current_humidity}%")
         else:
-            label.configure(text="Temperature data not available.")
+            label.configure(text="Humidity data not available.")
         root.after(1000, update_humidity)  # Schedule the next update after 1 second
 
     update_humidity()  # Start the continuous update loop
