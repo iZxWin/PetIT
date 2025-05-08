@@ -6,9 +6,9 @@
 
 TFT_eSPI tft;           // Create LCD object
 
-// WiFi credentials (each member shall replace the following 2 lines values with their own network credentials)
-const char* ssid = "RefreX"; 
-const char* password = "omar1234";
+// WiFi credentials (each member shall replace the following 2 lines with their own network credentials)
+const char* ssid = "iPhone de Miguel"; 
+const char* password = "chocolate";
 
 // MQTT settings
 const char* mqtt_server = "test.mosquitto.org";
@@ -123,15 +123,25 @@ void loop() {
 
     if (!dht.readTempAndHumidity(temp_hum_val)) {
         // Display temperature on screen
-        tft.fillScreen(TFT_BLACK);                // Clear screen for updating readings
+        tft.fillScreen(TFT_BLACK);                // Clear screen for update
         tft.setCursor(20, 60);                    // Set text position
         tft.print("Temp: ");
         tft.print(temp_hum_val[1]);
         tft.println(" C");
+
+        tft.setCursor(20, 90);
+        tft.print("Humidity: ");
+        tft.print(temp_hum_val[0]);
+        tft.print(" %\t");
         
-        // Publish temperature readings
+        // Publish temperature and humidity readings
         String tempStr = String(temp_hum_val[1]);
+        String humStr = String(temp_hum_val[0]);
+
         client.publish("petit/sensor/temp", tempStr.c_str());
+        client.publish("petit/sensor/humidity", humStr.c_str());
+
+
 
     } else {
         debug.println("Failed to get temprature and humidity value.");
