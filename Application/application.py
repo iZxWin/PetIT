@@ -175,7 +175,7 @@ def display_light():
             if light_value < 300:
                 light_status = "(Low)"
             elif 300 <= light_value < 700:
-                light_status = "(Medium)"                
+                light_status = "(Normal)"                
             else:
                light_status = "(High)"
             label.configure(text=f"Light Intensity: {light_value} {light_status}")
