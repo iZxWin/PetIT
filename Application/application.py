@@ -1,6 +1,6 @@
 # Here lies the code for the application
 import customtkinter as ctk
-from mqtt_sub import start_mqtt, get_temperature_data, get_humidity_data, get_loudness_data  # Import MQTT functions and variables
+from mqtt_sub import start_mqtt, get_temperature_data, get_humidity_data, get_loudness_data, get_light_data  # Import MQTT functions and variables
 import time  # For polling MQTT data
 
 WIDTH = 800
@@ -185,6 +185,31 @@ def display_loudness():
 
     update_loudness()  # Start the continuous update loop
 
+def display_light():
+    """Display the latest light intensity data and update it continuously."""
+    clear_main_frame()
+    label = ctk.CTkLabel(main_frame, text="Fetching Light Intensity...", 
+                        font=("Helvetica", 25, "bold"), text_color="black")
+    label.place(x=250, y=200)
+
+    def update_light():
+        """Fetch and update the light intensity data on the label."""
+        current_light = get_light_data()
+        if current_light is not None:
+            light_value = int(current_light)  
+            if light_value < 300:
+                light_status = "(Low)"
+            elif 300 <= light_value < 700:
+                light_status = "(Normal)"                
+            else:
+               light_status = "(High)"
+            label.configure(text=f"Light Intensity: {light_value} {light_status}")
+        else:
+            label.configure(text="Light intensity data not available.")
+        root.after(1000, update_light)  # Schedule the next update after 1 second
+
+    update_light()  # Start the continuous update loop
+
     # Back button to return to the main menu
     back_button = ctk.CTkButton(main_frame, text="Back", command=main_menu, width=150)
     back_button.place(x=330, y=400)
@@ -279,7 +304,7 @@ def sensors_menu():
     humidityBt.configure(fg_color="royalblue3", hover_color="royalblue4", text_color="black", font=("Arial", 20, "bold"))
     humidityBt.place(x=130, y=280)
 
-    light_IntensityBt = ctk.CTkButton(main_frame, text="Light Intensity", command=display_humidity, width=250, height=100, corner_radius=10)
+    light_IntensityBt = ctk.CTkButton(main_frame, text="Light Intensity", command=display_light, width=250, height=100, corner_radius=10)
     light_IntensityBt.configure(fg_color="royalblue3", hover_color="royalblue4", text_color="black", font=("Arial", 20, "bold"))
     light_IntensityBt.place(x=410, y=150)
 

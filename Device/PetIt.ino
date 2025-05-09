@@ -140,12 +140,28 @@ void loop() {
 
         client.publish("petit/sensor/temp", tempStr.c_str());
         client.publish("petit/sensor/humidity", humStr.c_str());
-
-
-
     } else {
         debug.println("Failed to get temprature and humidity value.");
     }
 
+    // Read and display light sensor value
+    int lightValue = analogRead(A0);    // Read analog value from light sensor
+    tft.setCursor(20, 120);                // Set text position
+    tft.print("Light-intensity: ");
+    tft.print(lightValue);                // Display light value
+
+    if (lightValue < 300) {
+        tft.println(" It's dark.");  // It's dark
+    } else if (300 < lightValue <= 700) {
+        tft.println(" It's normal."); // It's normal level
+    } else {
+        tft.println(" It's bright!"); // It's normal
+    }
+    
+    // Publish light sensor value
+    String lightStr = String(lightValue);
+    client.publish("petit/sensor/light", lightStr.c_str());
+    
     delay(1500);
+    
 }
