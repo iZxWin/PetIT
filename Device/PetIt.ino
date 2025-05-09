@@ -158,7 +158,10 @@ void loop() {
         tft.println(" It's normal"); // It's normal
     }
     
-
+    // Publish light sensor value
+    String lightStr = String(lightValue);
+    client.publish("petit/sensor/light", lightStr.c_str());
+    
     delay(1500);
     
 }
