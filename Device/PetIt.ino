@@ -151,11 +151,11 @@ void loop() {
     tft.print(lightValue);                // Display light value
 
     if (lightValue < 300) {
-        tft.println(" It's dark");  // It's dark
-    } else if (lightValue > 700) {
-        tft.println(" It's bright"); // It's bright
+        tft.println(" It's dark.");  // It's dark
+    } else if (300 < lightValue <= 700) {
+        tft.println(" It's normal."); // It's normal level
     } else {
-        tft.println(" It's normal"); // It's normal
+        tft.println(" It's bright!"); // It's normal
     }
     
     // Publish light sensor value
