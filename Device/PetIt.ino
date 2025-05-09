@@ -140,12 +140,14 @@ void loop() {
 
         client.publish("petit/sensor/temp", tempStr.c_str());
         client.publish("petit/sensor/humidity", humStr.c_str());
-
-
-
     } else {
         debug.println("Failed to get temprature and humidity value.");
     }
 
+    // Read and display light sensor value
+    int lightValue = analogRead(A0);    // Read analog value from light sensor
+    
+    
     delay(1500);
+    
 }
