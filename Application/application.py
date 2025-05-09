@@ -163,20 +163,22 @@ def display_humidity():
 def display_light():
     """Display the latest light intensity data and update it continuously."""
     clear_main_frame()
-    label = ctk.CTkLabel(main_frame, text="Fetching Light Intensity...", font=("Helvetica", 25, "bold"), text_color="black")
+    label = ctk.CTkLabel(main_frame, text="Fetching Light Intensity...", 
+                        font=("Helvetica", 25, "bold"), text_color="black")
     label.place(x=250, y=200)
 
     def update_light():
         """Fetch and update the light intensity data on the label."""
         current_light = get_light_data()
         if current_light is not None:
-            label.configure(text=f"Light Intensity: {current_light}")
-            if current_light < 300:
-                label.configure(text=f"Light Intensity: {current_light} (Low)")
-            elif current_light >= 300 and current_light < 700:
-                label.configure(text=f"Light Intensity: {current_light} (Medium)")
+            light_value = int(current_light)  
+            if light_value < 300:
+                light_status = "(Low)"
+            elif 300 <= light_value < 700:
+                light_status = "(Medium)"                
             else:
-                label.configure(text=f"Light Intensity: {current_light} (High)")
+               light_status = "(High)"
+            label.configure(text=f"Light Intensity: {light_value} {light_status}")
         else:
             label.configure(text="Light intensity data not available.")
         root.after(1000, update_light)  # Schedule the next update after 1 second
