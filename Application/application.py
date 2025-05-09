@@ -160,6 +160,27 @@ def display_humidity():
     back_button = ctk.CTkButton(main_frame, text="Back", command=main_menu, width=150)
     back_button.place(x=330, y=400)
 
+def display_loudness():
+    """Display the latest loudness data and update it continuously."""
+    clear_main_frame()
+    label = ctk.CTkLabel(main_frame, text="Fetching Loudness...", font=("Helvetica", 25, "bold"), text_color="black")
+    label.place(x=250, y=200)
+
+    def update_loudness():
+        """Fetch and update the loudness data on the label."""
+        current_loudness = get_loudness_data()
+        if current_loudness is not None:
+            label.configure(text=f"Loudness: {current_loudness}dB")
+        else:
+            label.configure(text="Loudness data not available.")
+        root.after(1000, update_loudness)  # Schedule the next update after 1 second
+
+    update_loudness()  # Start the continuous update loop
+
+    # Back button to return to the main menu
+    back_button = ctk.CTkButton(main_frame, text="Back", command=main_menu, width=150)
+    back_button.place(x=330, y=400)
+
 #buttons for the main menu
 def sensors_button():
     sensorBt = ctk.CTkButton(main_frame, text="Sensor", command=sensors_menu, width=300, height=100, corner_radius=10)
