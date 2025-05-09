@@ -162,7 +162,7 @@ def display_humidity():
 
 #buttons for the main menu
 def sensors_button():
-    sensorBt = ctk.CTkButton(main_frame, text="Sensor", command=display_temperature, width=300, height=100, corner_radius=10)
+    sensorBt = ctk.CTkButton(main_frame, text="Sensor", command=sensors_menu, width=300, height=100, corner_radius=10)
     sensorBt.configure(fg_color="royalblue3", hover_color="royalblue4", text_color="black", font=("Arial", 20, "bold"))
     sensorBt.place(x=280, y=120)
     
@@ -235,7 +235,32 @@ def task_manager():
     # Back Button
     back_button = ctk.CTkButton(main_frame, text="Back", command=main_menu, width=150)
     back_button.place(x=330, y=470)
+
+def sensors_menu():
+    clear_main_frame()
     
+    title_label = ctk.CTkLabel(main_frame, text="Sensors", font=("Helvetica", 25, "bold"), text_color="black")
+    title_label.place(x=340, y=40)
+    
+    temperatureBt = ctk.CTkButton(main_frame, text="Temperature", command=display_temperature, width=250, height=100, corner_radius=10)
+    temperatureBt.configure(fg_color="royalblue3", hover_color="royalblue4", text_color="black", font=("Arial", 20, "bold"))
+    temperatureBt.place(x=130, y=150)
+
+    humidityBt = ctk.CTkButton(main_frame, text="Humidity", command=display_humidity, width=250, height=100, corner_radius=10)
+    humidityBt.configure(fg_color="royalblue3", hover_color="royalblue4", text_color="black", font=("Arial", 20, "bold"))
+    humidityBt.place(x=130, y=280)
+
+    light_IntensityBt = ctk.CTkButton(main_frame, text="Light Intensity", command=display_humidity, width=250, height=100, corner_radius=10)
+    light_IntensityBt.configure(fg_color="royalblue3", hover_color="royalblue4", text_color="black", font=("Arial", 20, "bold"))
+    light_IntensityBt.place(x=410, y=150)
+
+    loudnessBt = ctk.CTkButton(main_frame, text="Loudness", command=display_humidity, width=250, height=100, corner_radius=10)
+    loudnessBt.configure(fg_color="royalblue3", hover_color="royalblue4", text_color="black", font=("Arial", 20, "bold"))
+    loudnessBt.place(x=410, y=280)
+
+    back_button = ctk.CTkButton(main_frame, text="Back", command=main_menu, width=150)
+    back_button.place(x=325, y=550)
+
 def main_menu():
     clear_main_frame()
     
