@@ -1,0 +1,56 @@
+# === Python ===
+
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+env/
+venv/
+ENV/
+.venv/
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# Environment files
+.env
+*.env
+
+# Log files
+*.log
+
+# IDEs and editors
+.vscode/
+.idea/
+*.swp
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# === Arduino ===
+
+# Build files
+*.hex
+*.elf
+*.bin
+
+# Arduino backup files
+*.bak
+
+# Arduino IDE config
+*.ino.*
+*.d
+*.dep
+
+# Arduino libraries that should not be committed
+libraries/
+
+# PlatformIO
+.pio/
+*.pio
+
+# Misc
+build/
