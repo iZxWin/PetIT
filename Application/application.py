@@ -170,7 +170,7 @@ def display_light():
         """Fetch and update the light intensity data on the label."""
         current_light = get_light_data()
         if current_light is not None:
-            label.configure(text=f"Light Intensity: {current_light} lux")
+            label.configure(text=f"Light Intensity: {current_light}")
         else:
             label.configure(text="Light intensity data not available.")
         root.after(1000, update_light)  # Schedule the next update after 1 second
