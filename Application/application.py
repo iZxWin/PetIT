@@ -165,14 +165,23 @@ def display_loudness():
     clear_main_frame()
     label = ctk.CTkLabel(main_frame, text="Fetching Loudness...", font=("Helvetica", 25, "bold"), text_color="black")
     label.place(x=250, y=200)
+    label_highest_dB.place(x=250, y=230)
+
+    highest_dB = 0
+
+    label_highest_dB = ctk.CTkLabel(main_frame, text=highest_dB, font=("Helvetica", 25, "bold"), text_color="black")
 
     def update_loudness():
         """Fetch and update the loudness data on the label."""
         current_loudness = get_loudness_data()
+        if current_loudness >= highest_dB:
+            highest_dB = current_loudness
         if current_loudness is not None:
             label.configure(text=f"Loudness: {current_loudness}dB")
+            label_highest_dB.configure(text=f"Highest loudness recorded this session: {highest_dB}")
         else:
             label.configure(text="Loudness data not available.")
+            label_highest_dB.configure(text="Loudness data not available.")
         root.after(1000, update_loudness)  # Schedule the next update after 1 second
 
     update_loudness()  # Start the continuous update loop
