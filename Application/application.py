@@ -1,6 +1,6 @@
 # Here lies the code for the application
 import customtkinter as ctk
-from mqtt_sub import start_mqtt, get_temperature_data, get_humidity_data  # Import MQTT functions and variables
+from mqtt_sub import start_mqtt, get_temperature_data, get_humidity_data, get_loudness_data  # Import MQTT functions and variables
 import time  # For polling MQTT data
 
 WIDTH = 800
