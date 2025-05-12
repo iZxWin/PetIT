@@ -1,5 +1,6 @@
 # Here lies the code for the application
 import customtkinter as ctk
+from PIL import Image  # For loading images
 from mqtt_sub import start_mqtt, get_temperature_data, get_humidity_data, get_light_data  # Import MQTT functions and variables
 import time  # For polling MQTT data
 
@@ -270,7 +271,13 @@ def sensors_menu():
     
     title_label = ctk.CTkLabel(main_frame, text="Sensors", font=("Helvetica", 25, "bold"), text_color="black")
     title_label.place(x=340, y=40)
-    
+
+    # Icons for each sensor
+    temperature_icon()
+    light_intensity_icon()
+    humidity_icon()
+    loudness_icon()
+
     temperatureBt = ctk.CTkButton(main_frame, text="Temperature", command=display_temperature, width=250, height=100, corner_radius=10)
     temperatureBt.configure(fg_color="royalblue3", hover_color="royalblue4", text_color="black", font=("Arial", 20, "bold"))
     temperatureBt.place(x=130, y=150)
@@ -289,6 +296,30 @@ def sensors_menu():
 
     back_button = ctk.CTkButton(main_frame, text="Back", command=main_menu, width=150)
     back_button.place(x=325, y=550)
+
+def temperature_icon():
+    thermometer_img = Image.open("visuals/thermometer.png")
+    thermometer_ctk_img = ctk.CTkImage(light_image=thermometer_img, dark_image=thermometer_img, size=(50, 50))
+    temperature_icon_label = ctk.CTkLabel(main_frame, text="", image=thermometer_ctk_img)
+    temperature_icon_label.place(x=50, y=170)
+
+def humidity_icon():
+    humidity_img = Image.open("visuals/humidity.png")
+    humidity_ctk_img = ctk.CTkImage(light_image=humidity_img, dark_image=humidity_img, size=(50, 50))
+    humidity_icon_label = ctk.CTkLabel(main_frame, text="", image=humidity_ctk_img)
+    humidity_icon_label.place(x=45, y=300)
+
+def loudness_icon():
+    loudness_img = Image.open("visuals/megaphone.png")
+    loudness_ctk_img = ctk.CTkImage(light_image=loudness_img, dark_image=loudness_img, size=(50, 50))
+    loudness_icon_label = ctk.CTkLabel(main_frame, text="", image=loudness_ctk_img)
+    loudness_icon_label.place(x=700, y=300)
+    
+def light_intensity_icon():
+    light_intensity_img = Image.open("visuals/lamp.png")
+    light_intensity_ctk_img = ctk.CTkImage(light_image=light_intensity_img, dark_image=light_intensity_img, size=(50, 50))
+    light_intensity_icon_label = ctk.CTkLabel(main_frame, text="", image=light_intensity_ctk_img)
+    light_intensity_icon_label.place(x=700, y=170)
 
 def main_menu():
     clear_main_frame()
