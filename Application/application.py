@@ -99,8 +99,12 @@ def cancel_timer():
 def focus_timer():
     clear_main_frame()
 
-    label = ctk.CTkLabel(main_frame, text="Focus Timer Configuration", font=("Arial", 25, "bold"), text_color="black")
-    label.place(x=275, y=50)
+    label = ctk.CTkLabel(main_frame, text="Focus Timer", font=("Arial", 25, "bold"), text_color="black")
+    label.place(x=350, y=50)
+
+    focus_timer_icon_15()
+    focus_timer_icon_30()
+    focus_timer_icon_60()
 
     timer_15 = ctk.CTkButton(main_frame, text="15 Min", command=lambda: start_timer(15), width=130, height=100)
     timer_15.configure(fg_color="royalblue3", hover_color="royalblue4", text_color="black", font=("Arial", 20, "bold"))
@@ -338,6 +342,24 @@ def task_manager_icon():
     task_manager_ctk_img = ctk.CTkImage(light_image=task_manager_img, dark_image=task_manager_img, size=(50, 50))
     task_manager_icon_label = ctk.CTkLabel(main_frame, text="", image=task_manager_ctk_img)
     task_manager_icon_label.place(x=200, y=470)
+
+def focus_timer_icon_60():
+    focus_timer_img = Image.open("visuals/60.png")
+    focus_timer_ctk_img = ctk.CTkImage(light_image=focus_timer_img, dark_image=focus_timer_img, size=(50, 50))
+    focus_timer_icon_label = ctk.CTkLabel(main_frame, text="", image=focus_timer_ctk_img)
+    focus_timer_icon_label.place(x=600, y=130)
+
+def focus_timer_icon_30():
+    focus_timer_img = Image.open("visuals/30.png")
+    focus_timer_ctk_img = ctk.CTkImage(light_image=focus_timer_img, dark_image=focus_timer_img, size=(50, 50))
+    focus_timer_icon_label = ctk.CTkLabel(main_frame, text="", image=focus_timer_ctk_img)
+    focus_timer_icon_label.place(x=405, y=130)
+
+def focus_timer_icon_15():
+    focus_timer_img = Image.open("visuals/15.png")
+    focus_timer_ctk_img = ctk.CTkImage(light_image=focus_timer_img, dark_image=focus_timer_img, size=(50, 50))
+    focus_timer_icon_label = ctk.CTkLabel(main_frame, text="", image=focus_timer_ctk_img)
+    focus_timer_icon_label.place(x=170, y=130)
 
 def main_menu():
     clear_main_frame()
