@@ -321,11 +321,34 @@ def light_intensity_icon():
     light_intensity_icon_label = ctk.CTkLabel(main_frame, text="", image=light_intensity_ctk_img)
     light_intensity_icon_label.place(x=700, y=170)
 
+def sensor_icon():
+    sensor_img = Image.open("visuals/sensor.png")
+    sensor_ctk_img = ctk.CTkImage(light_image=sensor_img, dark_image=sensor_img, size=(50, 50))
+    sensor_icon_label = ctk.CTkLabel(main_frame, text="", image=sensor_ctk_img)
+    sensor_icon_label.place(x=200, y=150)
+
+def focus_timer_icon():
+    focus_timer_img = Image.open("visuals/target.png")
+    focus_timer_ctk_img = ctk.CTkImage(light_image=focus_timer_img, dark_image=focus_timer_img, size=(50, 50))
+    focus_timer_icon_label = ctk.CTkLabel(main_frame, text="", image=focus_timer_ctk_img)
+    focus_timer_icon_label.place(x=200, y=310)
+
+def task_manager_icon():
+    task_manager_img = Image.open("visuals/project.png")
+    task_manager_ctk_img = ctk.CTkImage(light_image=task_manager_img, dark_image=task_manager_img, size=(50, 50))
+    task_manager_icon_label = ctk.CTkLabel(main_frame, text="", image=task_manager_ctk_img)
+    task_manager_icon_label.place(x=200, y=470)
+
 def main_menu():
     clear_main_frame()
     
     title_label = ctk.CTkLabel(main_frame, text="Pet-IT", font=("Helvetica", 35, "bold"), text_color="black")
     title_label.place(x=383, y=40)
+
+    sensor_icon()
+    focus_timer_icon()
+    task_manager_icon()
+
     sensors_button()
     focus_timer_button()
     task_manager_button()
