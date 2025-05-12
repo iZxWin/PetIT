@@ -1,6 +1,6 @@
 # Here lies the code for the application
 import customtkinter as ctk
-from mqtt_sub import start_mqtt, get_temperature_data, get_humidity_data, get_light_data  # Import MQTT functions and variables
+from mqtt_sub import start_mqtt, get_temperature_data, get_humidity_data, get_loudness_data, get_light_data  # Import MQTT functions and variables
 import time  # For polling MQTT data
 
 WIDTH = 800
@@ -160,6 +160,31 @@ def display_humidity():
     back_button = ctk.CTkButton(main_frame, text="Back", command=main_menu, width=150)
     back_button.place(x=330, y=400)
 
+def display_loudness():
+    """Display the latest loudness data and update it continuously."""
+    clear_main_frame()
+    label = ctk.CTkLabel(main_frame, text="Fetching Loudness...", font=("Helvetica", 25, "bold"), text_color="black")
+    label.place(x=250, y=200)
+    label_highest_dB = ctk.CTkLabel(main_frame, text="Fetching Loudness...", font=("Helvetica", 25, "bold"), text_color="black")
+    label_highest_dB.place(x=250, y=250)
+
+    highest_dB = 0
+
+    def update_loudness():
+        """Fetch and update the loudness data on the label."""
+        current_loudness = get_loudness_data()
+        if current_loudness >= highest_dB:
+            highest_dB = current_loudness
+        if current_loudness is not None:
+            label.configure(text=f"Loudness: {current_loudness}dB")
+            label_highest_dB.configure(text=f"Highest loudness recorded this session: {highest_dB}")
+        else:
+            label.configure(text="Loudness data not available.")
+            label_highest_dB.configure(text="Loudness data not available.")
+        root.after(1000, update_loudness)  # Schedule the next update after 1 second
+
+    update_loudness()  # Start the continuous update loop
+
 def display_light():
     """Display the latest light intensity data and update it continuously."""
     clear_main_frame()
@@ -283,7 +308,7 @@ def sensors_menu():
     light_IntensityBt.configure(fg_color="royalblue3", hover_color="royalblue4", text_color="black", font=("Arial", 20, "bold"))
     light_IntensityBt.place(x=410, y=150)
 
-    loudnessBt = ctk.CTkButton(main_frame, text="Loudness", command=display_humidity, width=250, height=100, corner_radius=10)
+    loudnessBt = ctk.CTkButton(main_frame, text="Loudness", command=display_loudness, width=250, height=100, corner_radius=10)
     loudnessBt.configure(fg_color="royalblue3", hover_color="royalblue4", text_color="black", font=("Arial", 20, "bold"))
     loudnessBt.place(x=410, y=280)
 
