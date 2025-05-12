@@ -165,19 +165,31 @@ def display_loudness():
     clear_main_frame()
     label = ctk.CTkLabel(main_frame, text="Fetching Loudness...", font=("Helvetica", 25, "bold"), text_color="black")
     label.place(x=250, y=200)
-    label_highest_dB = ctk.CTkLabel(main_frame, text="Fetching Loudness...", font=("Helvetica", 25, "bold"), text_color="black")
+    label_highest_dB = ctk.CTkLabel(main_frame, text="Fetching Highest Loudness...", font=("Helvetica", 25, "bold"), text_color="black")
     label_highest_dB.place(x=250, y=250)
-
-    highest_dB = 0
 
     def update_loudness():
         """Fetch and update the loudness data on the label."""
         current_loudness = get_loudness_data()
         if current_loudness >= highest_dB:
             highest_dB = current_loudness
+        if highest_dB is not None:
+            if highest_dB <= 45:
+                highest_loudness_level = "Quiet"
+            elif highest_dB <=65:
+                highest_loudness_level = "Noisy"
+            else:
+                highest_loudness_level = "Loud"
+
         if current_loudness is not None:
-            label.configure(text=f"Loudness: {current_loudness}dB")
-            label_highest_dB.configure(text=f"Highest loudness recorded this session: {highest_dB}")
+            if current_loudness <= 45:
+                loudness_level = "Quiet"
+            elif current_loudness <=65:
+                loudness_level = "Noisy"
+            else:
+                loudness_level = "Loud"
+            label.configure(text=f"Loudness: {current_loudness}dB ({loudness_level})")
+            label_highest_dB.configure(text=f"Highest loudness recorded this session: {highest_dB} ({highest_loudness_level})")
         else:
             label.configure(text="Loudness data not available.")
             label_highest_dB.configure(text="Loudness data not available.")
