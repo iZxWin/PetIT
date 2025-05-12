@@ -175,9 +175,23 @@ def display_loudness():
         current_loudness = get_loudness_data()
         if current_loudness >= highest_dB:
             highest_dB = current_loudness
+        if highest_dB is not None:
+            if highest_dB <= 45:
+                highest_loudness_level = "Quiet"
+            elif highest_dB <=65:
+                highest_loudness_level = "Noisy"
+            else:
+                highest_loudness_level = "Loud"
+                
         if current_loudness is not None:
-            label.configure(text=f"Loudness: {current_loudness}dB")
-            label_highest_dB.configure(text=f"Highest loudness recorded this session: {highest_dB}")
+            if current_loudness <= 45:
+                loudness_level = "Quiet"
+            elif current_loudness <=65:
+                loudness_level = "Noisy"
+            else:
+                loudness_level = "Loud"
+            label.configure(text=f"Loudness: {current_loudness}dB ({loudness_level})")
+            label_highest_dB.configure(text=f"Highest loudness recorded this session: {highest_dB} ({highest_loudness_level})")
         else:
             label.configure(text="Loudness data not available.")
             label_highest_dB.configure(text="Loudness data not available.")
