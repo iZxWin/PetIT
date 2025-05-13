@@ -256,24 +256,56 @@ def add_task(task_text, task_entry, error_label, task_list_frame):
         refresh_task_list(task_list_frame)
 
 def delete_task(task, task_list_frame):
-    tasks.remove(task)
+    if task in tasks:
+        tasks.remove(task)
+    elif task in completed_tasks:
+        completed_tasks.remove(task)
     refresh_task_list(task_list_frame)
-
 def mark_completed(task, task_list_frame):
     tasks.remove(task)
     completed_tasks.append(task)
     refresh_task_list(task_list_frame)
 
 def refresh_task_list(task_list_frame):
-    for widget in task_list_frame.winfo_children():  
+    for widget in task_list_frame.winfo_children():
         widget.destroy()
 
-    for task in tasks:  
-        task_label = ctk.CTkLabel(task_list_frame, text=task, text_color="black", anchor="w")  #display them again
-        task_label.grid(row=tasks.index(task), column=0, padx=5, pady=5, sticky="w")
+    # Labels for the two columns
+    active_label = ctk.CTkLabel(task_list_frame, text="Active Tasks", font=("Arial", 16, "bold"), text_color="black")
+    active_label.grid(row=0, column=0, padx=20, pady=(0, 10), sticky="w")  #".grid(...)" to place in the column. 
 
-        delete_button = ctk.CTkButton(task_list_frame, text="Delete", width=100, command=lambda t=task: delete_task(t, task_list_frame), fg_color="#802121")  #creating the delete button with specifications
-        delete_button.grid(row=tasks.index(task), column=1, padx=5)
+    completed_label = ctk.CTkLabel(task_list_frame, text="Completed Tasks", font=("Arial", 16, "bold"), text_color="black")
+    completed_label.grid(row=0, column=1, padx=20, pady=(0, 10), sticky="w")
+
+    # Active Tasks
+    i = 0
+    for task in tasks:
+        task_label = ctk.CTkLabel(task_list_frame, text=task, text_color="black", anchor="w")
+        task_label.grid(row=i+1, column=0, padx=5, pady=5, sticky="w")
+
+        button_frame = ctk.CTkFrame(task_list_frame, fg_color="transparent")
+        button_frame.grid(row=i+1, column=1, sticky="e", padx=5)
+
+        complete_button = ctk.CTkButton(button_frame, text="Complete", width=70, command=lambda t=task: mark_completed(t, task_list_frame), fg_color="green")
+        complete_button.pack(side="left", padx=2)
+
+        delete_button = ctk.CTkButton(button_frame, text="Delete", width=70, command=lambda t=task: delete_task(t, task_list_frame), fg_color="#802121")
+        delete_button.pack(side="left", padx=2)
+
+        i = i + 1 #enumerated so that we can place them on the "grid", increase index to move further down
+
+    # Completed Tasks
+    j = 0
+    for task in completed_tasks:
+        completed_task_label = ctk.CTkLabel(task_list_frame, text=task, text_color="gray", anchor="w")
+        completed_task_label.grid(row=j+1, column=2, padx=5, pady=5, sticky="w")
+
+        delete_button = ctk.CTkButton(task_list_frame, text="Delete", width=70, command=lambda t=task: delete_task(t, task_list_frame), fg_color="#802121")
+        delete_button.grid(row=j+1, column=3, sticky="e", padx=5)
+
+        j = j + 1
+
+
 
 def task_manager():
     clear_main_frame()
