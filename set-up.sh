@@ -1,11 +1,11 @@
 set -e #finish at errror
 
-if [ "$1" == "app" ]; 
+if [ "$1" == "app" ]; #to check which job needs to be run
     then
-    echo "Building Python app..."
+    echo "Building Python app..." #Initial message to distinguish in the log
     apt-get update && apt-get install -y python3 python3-pip
     pip3 install customtkinter paho-mqtt
-    echo "Python app setup complete."
+    echo "Python app setup complete." #end process
 
 elif [ "$1" == "device" ]; 
     then
@@ -32,7 +32,7 @@ elif [ "$1" == "device" ];
         arduino-cli lib install "DHT sensor library"
         arduino-cli lib install "WiFi101"
         arduino-cli lib install "PubSubClient"
-        arduino-cli lib install "Grove Temperature And Humidity Sensor"
+        arduino-cli lib install "Grove Temperature And Humidity Sensor"  #name of specific library for arduino sensor
 
         # Compile Wio project, here making sure that the directory goes into device and then into petit
         arduino-cli compile --fqbn Seeeduino:samd:seeed_wio_terminal Device/Device.ino
@@ -40,6 +40,6 @@ elif [ "$1" == "device" ];
         echo "Device build complete."
 
 else
-  echo "Usage: ./set-up.sh [app|device]"
+  echo "Usage: ./set-up.sh [app|device]" #to verify
   exit 1
 fi

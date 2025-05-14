@@ -1,16 +1,16 @@
-image: ubuntu:latest
+image: ubuntu:latest #using reccomemended docker image
 
 stages:
-  - build
+  - build #only stage requried
 
-build-app-job:
+build-application:
   stage: build
   script:
     - chmod +x set-up.sh
-    - ./set-up.sh app
+    - ./set-up.sh app #run the "app" part of shell
 
-build-wio-job:
+build-device:
   stage: build
   script:
     - chmod +x set-up.sh
-    - ./set-up.sh device
+    - ./set-up.sh device #run the "device" part of shell
