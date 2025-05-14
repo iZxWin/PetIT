@@ -32,7 +32,7 @@ elif [ "$1" == "device" ];
         arduino-cli lib install "DHT sensor library"
         arduino-cli lib install "WiFi101"
         arduino-cli lib install "PubSubClient"
-        arduino-cli lib install "Seeed DHT"
+        arduino-cli lib install "Grove Temperature And Humidity Sensor"
 
         # Compile Wio project, here making sure that the directory goes into device and then into petit
         arduino-cli compile --fqbn Seeeduino:samd:seeed_wio_terminal Device/Device.ino
