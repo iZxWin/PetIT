@@ -10,6 +10,7 @@ if [ "$1" == "app" ];
 elif [ "$1" == "device" ]; 
     then
         echo "Building Wio Terminal project..."
+
         apt-get update && apt-get install -y curl unzip
 
         # Install Arduino CLI
@@ -17,8 +18,10 @@ elif [ "$1" == "device" ];
         #so that it can be run from any directory
         export PATH="$PWD/bin:$PATH"
 
-        # Setup Arduino
-        arduino-cli config init
+        arduino-cli version #to confirm that it has been installed in the logs
+
+        # Setup CLI configurations
+        arduino-cli config init || true  # "|| true" if config already downloaded
         arduino-cli core update-index
         arduino-cli core install arduino:samd
 
