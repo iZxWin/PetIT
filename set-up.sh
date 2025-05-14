@@ -27,7 +27,7 @@ elif [ "$1" == "device" ];
 
         # Install required libraries
         arduino-cli lib install "TFT_eSPI"
-        arduino-cli lib install "Seeed DHT"
+        arduino-cli lib install "DHT sensor library"
         arduino-cli lib install "WiFi101"
         arduino-cli lib install "PubSubClient"
 
