@@ -23,7 +23,9 @@ elif [ "$1" == "device" ];
         # Setup CLI configurations
         arduino-cli config init || true  # "|| true" if config already downloaded
         arduino-cli core update-index
-        arduino-cli core install arduino:samd
+        arduino-cli config add board_manager.additional_urls https://files.seeedstudio.com/arduino/package_seeeduino_boards_index.json
+        arduino-cli core install Seeeduino:samd
+
 
         # Install required libraries
         arduino-cli lib install "TFT_eSPI"
@@ -32,7 +34,7 @@ elif [ "$1" == "device" ];
         arduino-cli lib install "PubSubClient"
 
         # Compile Wio project, here making sure that the directory goes into device and then into petit
-        arduino-cli compile --fqbn arduino:samd:wio_terminal Device/Device.ino
+        arduino-cli compile --fqbn Seeeduino:samd:seeed_wio_terminal Device/Device.ino
 
         echo "Device build complete."
 
