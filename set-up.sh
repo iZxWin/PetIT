@@ -32,8 +32,7 @@ elif [ "$1" == "device" ];
         arduino-cli lib install "PubSubClient"
 
         # Compile Wio project, here making sure that the directory goes into device and then into petit
-        arduino-cli compile --fqbn arduino:samd:wio_terminal --build-path Device Device/PetIt.ino
-
+        arduino-cli compile --fqbn arduino:samd:wio_terminal Device/PetIt.ino
 
         echo "Device build complete."
 
