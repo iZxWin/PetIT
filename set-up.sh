@@ -1,3 +1,4 @@
+set -e #finish at errror
 
 if [ "$1" == "app" ]; 
     then
@@ -14,7 +15,7 @@ elif [ "$1" == "device" ];
         # Install Arduino CLI
         curl -fsSL https://raw.githubusercontent.com/arduino/arduino-cli/master/install.sh | sh 
         #so that it can be run from any directory
-        mv bin/arduino-cli /usr/local/bin/
+        export PATH="$PWD/bin:$PATH"
 
         # Setup Arduino
         arduino-cli config init
