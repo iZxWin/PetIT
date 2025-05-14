@@ -1,0 +1,38 @@
+
+if [ "$1" == "app" ]; 
+    then
+    echo "Building Python app..."
+    apt-get update && apt-get install -y python3 python3-pip
+    pip3 install customtkinter paho-mqtt
+    echo "Python app setup complete."
+
+elif [ "$1" == "device" ]; 
+    then
+        echo "Building Wio Terminal project..."
+        apt-get update && apt-get install -y curl unzip
+
+        # Install Arduino CLI
+        curl -fsSL https://raw.githubusercontent.com/arduino/arduino-cli/master/install.sh | sh 
+        #so that it can be run from any directory
+        mv bin/arduino-cli /usr/local/bin/
+
+        # Setup Arduino
+        arduino-cli config init
+        arduino-cli core update-index
+        arduino-cli core install arduino:samd
+
+        # Install required libraries
+        arduino-cli lib install "TFT_eSPI"
+        arduino-cli lib install "Seeed DHT"
+        arduino-cli lib install "WiFi101"
+        arduino-cli lib install "PubSubClient"
+
+        # Compile Wio project 
+        arduino-cli compile --fqbn arduino:samd:wio_terminal Device/PetIt.ino
+
+        echo "Device build complete."
+
+else
+  echo "Usage: ./set-up.sh [app|device]"
+  exit 1
+fi
