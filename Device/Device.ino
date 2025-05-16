@@ -3,40 +3,52 @@
 #include <rpcWiFi.h>
 #include <PubSubClient.h>
 
+// Create TFT object
 TFT_eSPI tft;
-int currentScreen = 0;
 
-const char* ssid = "iPhone de Miguel";
-const char* password = "chocolate";
+// WiFi credentials
+const char* ssid = "RefreX";
+const char* password = "omar1234";
 
-const char* mqtt_server = "test.mosquitto.org";
+// MQTT server settings
+const char* mqtt_server = "46.239.81.120";
 const int mqtt_port = 1883;
 const char* mqtt_topic = "wio/messages";
 
 WiFiClient espClient;
 PubSubClient client(espClient);
 
+// DHT Sensor
 #define DHTTYPE DHT11
 #define DHTPIN 2
 DHT dht(DHTPIN, DHTTYPE);
 
 float temp_hum_val[2] = {0};
 int lightValue = 0;
+int currentScreen = 0;
 unsigned long lastUpdate = 0;
-const unsigned long updateInterval = 2000;  // Refresh data every 2 seconds
+const unsigned long updateInterval = 2000;
 
 void setup_wifi() {
   WiFi.begin(ssid, password);
   while (WiFi.status() != WL_CONNECTED) {
     delay(500);
+    Serial.print(".");
   }
+  Serial.println("\nWiFi connected");
+  Serial.println(WiFi.localIP());
 }
 
 void reconnect() {
   while (!client.connected()) {
+    Serial.println("Attempting MQTT connection...");
     if (client.connect("WioTerminal-Client")) {
+      Serial.println("MQTT connected");
       client.subscribe(mqtt_topic);
     } else {
+      Serial.print("Failed, rc=");
+      Serial.print(client.state());
+      Serial.println(" trying again in 2s");
       delay(2000);
     }
   }
@@ -46,17 +58,25 @@ void updateSensorData() {
   if (!dht.readTempAndHumidity(temp_hum_val)) {
     client.publish("petit/sensor/temp", String(temp_hum_val[1]).c_str());
     client.publish("petit/sensor/humidity", String(temp_hum_val[0]).c_str());
+  } else {
+    Serial.println("Failed to read DHT sensor");
   }
+
   lightValue = analogRead(A0);
   client.publish("petit/sensor/light", String(lightValue).c_str());
 }
 
 void screen_MQTT() {
   tft.fillScreen(TFT_BLACK);
-  tft.setCursor(30, 100);
+  tft.setCursor(20, 50);
   tft.setTextColor(TFT_WHITE);
   tft.setTextSize(2);
   tft.println("MQTT Status:");
+  tft.setCursor(20, 90);
+  tft.setTextColor(client.connected() ? TFT_GREEN : TFT_RED);
+  tft.println(client.connected() ? "Connected" : "Disconnected");
+  tft.setTextColor(TFT_WHITE);
+  tft.println(WiFi.localIP());
 }
 
 void screen_Temperature() {
@@ -109,14 +129,22 @@ void setup() {
   Serial.begin(115200);
   tft.begin();
   tft.setRotation(3);
+  pinMode(LCD_BACKLIGHT, OUTPUT);
+  digitalWrite(LCD_BACKLIGHT, HIGH);
+
   Wire.begin();
   dht.begin();
+
   setup_wifi();
   client.setServer(mqtt_server, mqtt_port);
-  client.setCallback([](char* topic, byte* payload, unsigned int length) {});
+  client.setCallback([](char* topic, byte* payload, unsigned int length) {
+    // Optional: handle incoming MQTT messages
+  });
 
   pinMode(WIO_KEY_A, INPUT_PULLUP);
-  showCurrentScreen(true);
+
+  updateSensorData();         // Read initial values
+  showCurrentScreen(true);    // Show initial screen
 }
 
 void loop() {
@@ -125,27 +153,27 @@ void loop() {
   }
   client.loop();
 
-  // Update sensor data periodically
   if (millis() - lastUpdate > updateInterval) {
     updateSensorData();
     lastUpdate = millis();
+    if (currentScreen != 0) showCurrentScreen(true);  // Refresh non-MQTT screens
   }
 
-  // Button press for screen switching
   if (digitalRead(WIO_KEY_A) == LOW) {
-    delay(200);
+    delay(300);
     currentScreen = (currentScreen + 1) % 4;
     showCurrentScreen(true);
   }
 
-  // Auto-refresh screen content when on screen 0 (MQTT status)
   if (currentScreen == 0) {
-    tft.fillRect(20, 100, 300, 100, TFT_BLACK);  // Clear old status
-    tft.setCursor(20, 100);
-    tft.setTextColor(TFT_GREEN);
+    // Refresh MQTT screen regularly
+    tft.fillRect(20, 90, 300, 50, TFT_BLACK);
+    tft.setCursor(20, 90);
+    tft.setTextColor(client.connected() ? TFT_GREEN : TFT_RED);
     tft.setTextSize(2);
     tft.println(client.connected() ? "Connected" : "Disconnected");
+    tft.setTextColor(TFT_WHITE);
     tft.println(WiFi.localIP());
-    delay(500); // To prevent too fast refresh
+    delay(500);
   }
 }
