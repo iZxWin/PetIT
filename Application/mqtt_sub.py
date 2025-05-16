@@ -1,6 +1,6 @@
 import paho.mqtt.client as mqtt
 
-mqtt_broker = "test.mosquitto.org"
+mqtt_broker = "46.239.81.120"
 mqtt_port = 1883
 mqtt_topic_temp = "petit/sensor/temp"
 mqtt_topic_humidity = "petit/sensor/humidity"
