@@ -175,7 +175,7 @@ void loop() {
 
   if (digitalRead(WIO_KEY_A) == LOW) {
     delay(300);
-    currentScreen = (currentScreen + 1) % 4;
+    currentScreen = (currentScreen + 1) % 5; // To cycle through screens
     showCurrentScreen(true);
   }
 
