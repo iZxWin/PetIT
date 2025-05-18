@@ -1,5 +1,6 @@
 # Here lies the code for the application
 import customtkinter as ctk
+from PIL import Image  # For loading images
 from mqtt_sub import start_mqtt, get_temperature_data, get_humidity_data, get_loudness_data, get_light_data  # Import MQTT functions and variables
 import time  # For polling MQTT data
 import json
@@ -99,8 +100,12 @@ def cancel_timer():
 def focus_timer():
     clear_main_frame()
 
-    label = ctk.CTkLabel(main_frame, text="Focus Timer Configuration", font=("Arial", 25, "bold"), text_color="black")
-    label.place(x=275, y=50)
+    label = ctk.CTkLabel(main_frame, text="Focus Timer", font=("Arial", 25, "bold"), text_color="black")
+    label.place(x=350, y=50)
+
+    focus_timer_icon_15()
+    focus_timer_icon_30()
+    focus_timer_icon_60()
 
     timer_15 = ctk.CTkButton(main_frame, text="15 Min", command=lambda: start_timer(15), width=130, height=100)
     timer_15.configure(fg_color="royalblue3", hover_color="royalblue4", text_color="black", font=("Arial", 20, "bold"))
@@ -368,7 +373,13 @@ def sensors_menu():
     
     title_label = ctk.CTkLabel(main_frame, text="Sensors", font=("Helvetica", 25, "bold"), text_color="black")
     title_label.place(x=340, y=40)
-    
+
+    # Icons for each sensor
+    temperature_icon()
+    light_intensity_icon()
+    humidity_icon()
+    loudness_icon()
+
     temperatureBt = ctk.CTkButton(main_frame, text="Temperature", command=display_temperature, width=250, height=100, corner_radius=10)
     temperatureBt.configure(fg_color="royalblue3", hover_color="royalblue4", text_color="black", font=("Arial", 20, "bold"))
     temperatureBt.place(x=130, y=150)
@@ -388,11 +399,76 @@ def sensors_menu():
     back_button = ctk.CTkButton(main_frame, text="Back", command=main_menu, width=150)
     back_button.place(x=325, y=550)
 
+def temperature_icon():
+    thermometer_img = Image.open("visuals/thermometer.png")
+    thermometer_ctk_img = ctk.CTkImage(light_image=thermometer_img, dark_image=thermometer_img, size=(50, 50))
+    temperature_icon_label = ctk.CTkLabel(main_frame, text="", image=thermometer_ctk_img)
+    temperature_icon_label.place(x=50, y=170)
+
+def humidity_icon():
+    humidity_img = Image.open("visuals/humidity.png")
+    humidity_ctk_img = ctk.CTkImage(light_image=humidity_img, dark_image=humidity_img, size=(50, 50))
+    humidity_icon_label = ctk.CTkLabel(main_frame, text="", image=humidity_ctk_img)
+    humidity_icon_label.place(x=45, y=300)
+
+def loudness_icon():
+    loudness_img = Image.open("visuals/megaphone.png")
+    loudness_ctk_img = ctk.CTkImage(light_image=loudness_img, dark_image=loudness_img, size=(50, 50))
+    loudness_icon_label = ctk.CTkLabel(main_frame, text="", image=loudness_ctk_img)
+    loudness_icon_label.place(x=700, y=300)
+    
+def light_intensity_icon():
+    light_intensity_img = Image.open("visuals/lamp.png")
+    light_intensity_ctk_img = ctk.CTkImage(light_image=light_intensity_img, dark_image=light_intensity_img, size=(50, 50))
+    light_intensity_icon_label = ctk.CTkLabel(main_frame, text="", image=light_intensity_ctk_img)
+    light_intensity_icon_label.place(x=700, y=170)
+
+def sensor_icon():
+    sensor_img = Image.open("visuals/sensor.png")
+    sensor_ctk_img = ctk.CTkImage(light_image=sensor_img, dark_image=sensor_img, size=(50, 50))
+    sensor_icon_label = ctk.CTkLabel(main_frame, text="", image=sensor_ctk_img)
+    sensor_icon_label.place(x=200, y=150)
+
+def focus_timer_icon():
+    focus_timer_img = Image.open("visuals/target.png")
+    focus_timer_ctk_img = ctk.CTkImage(light_image=focus_timer_img, dark_image=focus_timer_img, size=(50, 50))
+    focus_timer_icon_label = ctk.CTkLabel(main_frame, text="", image=focus_timer_ctk_img)
+    focus_timer_icon_label.place(x=200, y=310)
+
+def task_manager_icon():
+    task_manager_img = Image.open("visuals/project.png")
+    task_manager_ctk_img = ctk.CTkImage(light_image=task_manager_img, dark_image=task_manager_img, size=(50, 50))
+    task_manager_icon_label = ctk.CTkLabel(main_frame, text="", image=task_manager_ctk_img)
+    task_manager_icon_label.place(x=200, y=470)
+
+def focus_timer_icon_60():
+    focus_timer_img = Image.open("visuals/60.png")
+    focus_timer_ctk_img = ctk.CTkImage(light_image=focus_timer_img, dark_image=focus_timer_img, size=(50, 50))
+    focus_timer_icon_label = ctk.CTkLabel(main_frame, text="", image=focus_timer_ctk_img)
+    focus_timer_icon_label.place(x=600, y=130)
+
+def focus_timer_icon_30():
+    focus_timer_img = Image.open("visuals/30.png")
+    focus_timer_ctk_img = ctk.CTkImage(light_image=focus_timer_img, dark_image=focus_timer_img, size=(50, 50))
+    focus_timer_icon_label = ctk.CTkLabel(main_frame, text="", image=focus_timer_ctk_img)
+    focus_timer_icon_label.place(x=405, y=130)
+
+def focus_timer_icon_15():
+    focus_timer_img = Image.open("visuals/15.png")
+    focus_timer_ctk_img = ctk.CTkImage(light_image=focus_timer_img, dark_image=focus_timer_img, size=(50, 50))
+    focus_timer_icon_label = ctk.CTkLabel(main_frame, text="", image=focus_timer_ctk_img)
+    focus_timer_icon_label.place(x=170, y=130)
+
 def main_menu():
     clear_main_frame()
     
     title_label = ctk.CTkLabel(main_frame, text="Pet-IT", font=("Helvetica", 35, "bold"), text_color="black")
     title_label.place(x=383, y=40)
+
+    sensor_icon()
+    focus_timer_icon()
+    task_manager_icon()
+
     sensors_button()
     focus_timer_button()
     task_manager_button()
