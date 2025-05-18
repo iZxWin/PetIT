@@ -2,6 +2,7 @@
 #include "Grove_Temperature_And_Humidity_Sensor.h"
 #include <rpcWiFi.h>
 #include <PubSubClient.h>
+#inclde <JPEGDecoder.h>
 
 // Create TFT object
 TFT_eSPI tft;
@@ -96,13 +97,34 @@ void screen_MQTT() {
 }
 
 void screen_Temperature() {
+  float temperature = temp_hum_val[1]; //temperature value
+
+  // Color picker depending on temp
+  uint16_t triangleColor;
+  if (temperature < 18) {
+    triangleColor = TFT_BLUE; // Too cold
+  } else if (temperature > 26) {
+    triangleColor = TFT_RED;  // Too hot
+  } else {
+    triangleColor = TFT_GREEN; // Comfortable
+  }
+
+  // Clear screen
   tft.fillScreen(TFT_BLACK);
-  tft.setCursor(20, 50);
+
+  // Draw triangle
+  int x0 = 60, y0 = 120;   // Bottom-left, co-ordinates, Type of triangle: ^
+  int x1 = 180, y1 = 120;  // Bottom-right, co-ordinates 
+  int x2 = 120, y2 = 60;   // Top, co-ordinates         
+
+  tft.fillTriangle(x0, y0, x1, y1, x2, y2, triangleColor);
+
+  // Draw temperature text in the center of triangle
   tft.setTextColor(TFT_WHITE);
   tft.setTextSize(2);
-  tft.print("Temp: ");
-  tft.print(temp_hum_val[1]);
-  tft.println(" C");
+  tft.setCursor(105, 90); // almost center of triangle
+  tft.print(temperature, 1); // 1 decimal
+  tft.print(" C"); //unit
 }
 
 void screen_Humidity() {
@@ -115,6 +137,7 @@ void screen_Humidity() {
   tft.println(" %");
 }
 
+
 void screen_Light() {
   tft.fillScreen(TFT_BLACK);
   tft.setCursor(20, 50);
@@ -125,11 +148,30 @@ void screen_Light() {
 
   if (lightValue < 300) {
     tft.println("It's dark");
+    tft.fillScreen(TFT_BLACK);
+    showImage("/dark.jpg");
+    
   } else if (lightValue > 700) {
     tft.println("It's bright");
+    tft.fillScreen(TFT_BLACK);
+    showImage("/bright.jpg");
   } else {
     tft.println("It's normal");
+    tft.fillScreen(TFT_BLACK);
+    showImage("/normal.jpg");
   }
+}
+
+void showImage(const char *filename) {
+    int x = (tft.width() - JpegDec.width) / 2;
+    int y = (tft.height() - JpegDec.height) / 2 + 30;
+
+    int row = 0;
+    while (JpegDec.read()) {  // Read each row
+      // Draw the current row at (x, y + row)
+      tft.pushImage(x, y + row, JpegDec.width, 1, JpegDec.pImage);
+      row++;
+    }
 }
 
 void screenLoudnes() {
