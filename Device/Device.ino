@@ -67,6 +67,7 @@ void updateSensorData() {
   client.publish("petit/sensor/light", String(lightValue).c_str());
 
   loudnessValue = analogRead(A1);
+  client.publish("petit/sensor/loudness", String(loudnessValue).c_str());
 }
 
 void screen_MQTT() {
