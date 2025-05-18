@@ -1,8 +1,9 @@
 # Here lies the code for the application
 import customtkinter as ctk
 from PIL import Image  # For loading images
-from mqtt_sub import start_mqtt, get_temperature_data, get_humidity_data, get_light_data  # Import MQTT functions and variables
+from mqtt_sub import start_mqtt, get_temperature_data, get_humidity_data, get_loudness_data, get_light_data  # Import MQTT functions and variables
 import time  # For polling MQTT data
+import json
 
 WIDTH = 800
 HEIGHT = 600
@@ -165,6 +166,43 @@ def display_humidity():
     back_button = ctk.CTkButton(main_frame, text="Back", command=main_menu, width=150)
     back_button.place(x=330, y=400)
 
+def display_loudness():
+    """Display the latest loudness data and update it continuously."""
+    clear_main_frame()
+    label = ctk.CTkLabel(main_frame, text="Fetching Loudness...", font=("Helvetica", 25, "bold"), text_color="black")
+    label.place(x=250, y=200)
+    label_highest_dB = ctk.CTkLabel(main_frame, text="Fetching Highest Loudness...", font=("Helvetica", 25, "bold"), text_color="black")
+    label_highest_dB.place(x=250, y=250)
+
+    def update_loudness():
+        """Fetch and update the loudness data on the label."""
+        current_loudness = get_loudness_data()
+        if current_loudness >= highest_dB:
+            highest_dB = current_loudness
+        if highest_dB is not None:
+            if highest_dB <= 45:
+                highest_loudness_level = "Quiet"
+            elif highest_dB <=65:
+                highest_loudness_level = "Noisy"
+            else:
+                highest_loudness_level = "Loud"
+
+        if current_loudness is not None:
+            if current_loudness <= 45:
+                loudness_level = "Quiet"
+            elif current_loudness <=65:
+                loudness_level = "Noisy"
+            else:
+                loudness_level = "Loud"
+            label.configure(text=f"Loudness: {current_loudness}dB ({loudness_level})")
+            label_highest_dB.configure(text=f"Highest loudness recorded this session: {highest_dB} ({highest_loudness_level})")
+        else:
+            label.configure(text="Loudness data not available.")
+            label_highest_dB.configure(text="Loudness data not available.")
+        root.after(1000, update_loudness)  # Schedule the next update after 1 second
+
+    update_loudness()  # Start the continuous update loop
+
 def display_light():
     """Display the latest light intensity data and update it continuously."""
     clear_main_frame()
@@ -209,41 +247,101 @@ def task_manager_button():
     task_manager_button = ctk.CTkButton(main_frame, text="Task Manager", command=task_manager, width=300, height=100, corner_radius=10)
     task_manager_button.configure(fg_color="royalblue3", hover_color="royalblue4", text_color="black", font=("Arial", 20, "bold"))
     task_manager_button.place(x=280, y=440)
-    
+
+
+#Task manager code
+#Json Loading, Writing, Deleting
+
+TASKS_FILE = "tasks.json"
+
+def save_task():
+    data = {
+        "active":tasks,
+        "completed":completed_tasks
+    }
+    with open(TASKS_FILE, "w") as f:
+        json.dump(data,f,indent = 4)
+
+def load_tasks():
+    global tasks, completed_tasks
+    with open(TASKS_FILE, "r") as f:
+            data = json.load(f)
+            tasks = data.get("active", [])
+            completed_tasks = data.get("completed", [])
+
 
 def add_task(task_text, task_entry, error_label, task_list_frame):
     task_text = task_text.strip()
     if not task_text: #if the input bar is empty 
-        error_label.configure(text="Please enter a task.")
+        error_label.configure(text="Please enter a task")
     elif len(task_text) > 150: #if the input in larger that 150 Issue: #3.2
-        error_label.configure(text="Task must be 150 characters or less.")
+        error_label.configure(text="Task must be 150 characters or less")
+    elif task_text in tasks:
+        error_label.configure(text="Task has already been added")
     else:
         tasks.append(task_text)
         task_entry.delete(0, "end")  
         error_label.configure(text="") #clear the input
+        save_task()
         refresh_task_list(task_list_frame)
 
 def delete_task(task, task_list_frame):
-    tasks.remove(task)
+    if task in tasks:
+        tasks.remove(task)
+    elif task in completed_tasks:
+        completed_tasks.remove(task)
+    save_task()
     refresh_task_list(task_list_frame)
 
 def mark_completed(task, task_list_frame):
     tasks.remove(task)
     completed_tasks.append(task)
+    save_task()
     refresh_task_list(task_list_frame)
 
 def refresh_task_list(task_list_frame):
-    for widget in task_list_frame.winfo_children():  
+    for widget in task_list_frame.winfo_children():
         widget.destroy()
+    
+    # Labels for the two columns
+    active_label = ctk.CTkLabel(task_list_frame, text="Active Tasks", font=("Arial", 16, "bold"), text_color="black")
+    active_label.grid(row=0, column=0, padx=20, pady=(0, 10), sticky="w")  #".grid(...)" to place in the column. 
 
-    for task in tasks:  
-        task_label = ctk.CTkLabel(task_list_frame, text=task, text_color="black", anchor="w")  #display them again
-        task_label.grid(row=tasks.index(task), column=0, padx=5, pady=5, sticky="w")
+    completed_label = ctk.CTkLabel(task_list_frame, text="Completed Tasks", font=("Arial", 16, "bold"), text_color="black")
+    completed_label.grid(row=0, column=5, padx=20, pady=(0, 10), sticky="w")
 
-        delete_button = ctk.CTkButton(task_list_frame, text="Delete", width=100, command=lambda t=task: delete_task(t, task_list_frame), fg_color="#802121")  #creating the delete button with specifications
-        delete_button.grid(row=tasks.index(task), column=1, padx=5)
+    # Active Tasks
+    i = 0
+    for task in tasks:
+        task_label = ctk.CTkLabel(task_list_frame, text=task, text_color="black", anchor="w")
+        task_label.grid(row=i+1, column=0, padx=5, pady=5, sticky="w")
+
+        button_frame = ctk.CTkFrame(task_list_frame, fg_color="transparent")
+        button_frame.grid(row=i+1, column=1, sticky="e", padx=5)
+
+        complete_button = ctk.CTkButton(button_frame, text="Complete", width=70, command=lambda t=task: mark_completed(t, task_list_frame), fg_color="green")
+        complete_button.pack(side="left", padx=2)
+
+        delete_button = ctk.CTkButton(button_frame, text="Delete", width=70, command=lambda t=task: delete_task(t, task_list_frame), fg_color="#802121")
+        delete_button.pack(side="left", padx=2)
+
+        i = i + 1 #enumerated so that we can place them on the "grid", increase index to move further down
+
+    # Completed Tasks
+    j = 0
+    for task in completed_tasks:
+        completed_task_label = ctk.CTkLabel(task_list_frame, text=task, text_color="gray", anchor="w")
+        completed_task_label.grid(row=j+1, column=12, padx=5, pady=5, sticky="w")
+
+        delete_button = ctk.CTkButton(task_list_frame, text="Delete", width=70, command=lambda t=task: delete_task(t, task_list_frame), fg_color="#802121")
+        delete_button.grid(row=j+1, column=13, sticky="e", padx=5)
+
+        j = j + 1
+
+
 
 def task_manager():
+    load_tasks()
     clear_main_frame()
 
     # Header
@@ -294,7 +392,7 @@ def sensors_menu():
     light_IntensityBt.configure(fg_color="royalblue3", hover_color="royalblue4", text_color="black", font=("Arial", 20, "bold"))
     light_IntensityBt.place(x=410, y=150)
 
-    loudnessBt = ctk.CTkButton(main_frame, text="Loudness", command=display_humidity, width=250, height=100, corner_radius=10)
+    loudnessBt = ctk.CTkButton(main_frame, text="Loudness", command=display_loudness, width=250, height=100, corner_radius=10)
     loudnessBt.configure(fg_color="royalblue3", hover_color="royalblue4", text_color="black", font=("Arial", 20, "bold"))
     loudnessBt.place(x=410, y=280)
 
