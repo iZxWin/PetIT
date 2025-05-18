@@ -11,7 +11,7 @@ const char* ssid = "RefreX";
 const char* password = "omar1234";
 
 // MQTT server settings
-const char* mqtt_server = "46.239.81.120";
+const char* mqtt_server = "172.20.10.2";
 const int mqtt_port = 1883;
 const char* mqtt_topic = "wio/messages";
 
@@ -25,6 +25,8 @@ DHT dht(DHTPIN, DHTTYPE);
 
 float temp_hum_val[2] = {0};
 int lightValue = 0;
+int loudnessValue = 0;
+bool loudnessError = false;
 int currentScreen = 0;
 unsigned long lastUpdate = 0;
 const unsigned long updateInterval = 2000;
@@ -64,6 +66,20 @@ void updateSensorData() {
 
   lightValue = analogRead(A0);
   client.publish("petit/sensor/light", String(lightValue).c_str());
+
+
+  loudnessValue = analogRead(A1);
+
+  // error handling to check if the sensor is connected or not assuming the sensor should return a value between 10 and 1015
+
+  if (loudnessValue < 10 || loudnessValue > 1015) {
+    loudnessError = true;
+    Serial.println("Warning: Possible error reading loudness sensor");
+    client.publish("petit/sensor/loudness", "error");
+  } else {
+    loudnessError = false;
+    client.publish("petit/sensor/loudness", String(loudnessValue).c_str());
+  }
 }
 
 void screen_MQTT() {
@@ -116,12 +132,32 @@ void screen_Light() {
   }
 }
 
+void screenLoudnes() {
+  tft.fillScreen(TFT_BLACK);
+  tft.setCursor(20, 50);
+  tft.setTextSize(2);
+
+  if (loudnessError) {
+    // error handling for the Loudness
+    tft.setTextColor(TFT_RED);
+    tft.println("Loudness Error!");
+    tft.setTextColor(TFT_WHITE);
+    tft.println("Check sensor or pin.");
+  } else {
+    tft.setTextColor(TFT_WHITE);
+    tft.print("Loudness: ");
+    tft.print(loudnessValue);
+    tft.println(" dB");
+  }
+}
+
 void showCurrentScreen(bool forceRefresh = false) {
   switch (currentScreen) {
     case 0: screen_MQTT(); break;
     case 1: screen_Temperature(); break;
     case 2: screen_Humidity(); break;
     case 3: screen_Light(); break;
+    case 4: screenLoudnes(); break;
   }
 }
 
@@ -161,7 +197,7 @@ void loop() {
 
   if (digitalRead(WIO_KEY_A) == LOW) {
     delay(300);
-    currentScreen = (currentScreen + 1) % 4;
+    currentScreen = (currentScreen + 1) % 5; // To cycle through screens
     showCurrentScreen(true);
   }
 
