@@ -153,14 +153,14 @@ void screenLoudnes() {
 
 void titleScreen() {
   tft.fillScreen(TFT_BLACK);
-  tft.setCursor(20, 50);
-  tft.setTextSize(1.5);
+  tft.setCursor(50, 50);
+  tft.setTextSize(1.9);
 
-  tft.println(F(" ____  _____  _____   ___ _____ "));
-  tft.println(F("|  _ \\| ____|_   _| |_ _|_   _|"));
-  tft.println(F("| |_) |  _|   | |_____| |  | |  "));
-  tft.println(F("|  __/| |___  | |_____| |  | |  "));
-  tft.println(F("|_|   |_____| |_|    |___| |_|  "));
+  tft.println(F(" ____  _____  _____   ____ _____ "));
+  tft.println(F("         |  _ \\| ____|_   _| |_  _||_  _|"));
+  tft.println(F("         | |_) |  _|   | |_____| |   | |  "));
+  tft.println(F("         |  __/| |___  | |_____| |   | |  "));
+  tft.println(F("         |_|   |_____| |_|    |___|  |_|  "));
   tft.println(F("                                 "));
 }
 
