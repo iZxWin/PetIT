@@ -152,18 +152,22 @@ void screenLoudnes() {
 }
 
 void titleScreen() {
-  Serial.println(F("██████╗  ███████╗████████╗   ██╗████████╗"));
-  Serial.println(F("██╔══██╗██╔════╝╚══██╔══╝   ██║╚══██╔══╝"));
-  Serial.println(F("██████╔╝█████╗     ██║█████╗██║   ██║   "));
-  Serial.println(F("██╔═══╝ ██╔══╝     ██║╚════╝██║   ██║   "));
-  Serial.println(F("██║     ███████╗   ██║      ██║   ██║   "));
-  Serial.println(F("╚═╝     ╚══════╝   ╚═╝      ╚═╝   ╚═╝   "));
+  tft.fillScreen(TFT_BLACK);
+  tft.setCursor(20, 50);
+  tft.setTextSize(1.5);
+
+  tft.println(F("██████╗ ███████╗████████╗   ██╗████████╗"));
+  tft.println(F("██╔══██╗██╔════╝╚══██╔══╝   ██║╚══██╔══╝"));
+  tft.println(F("██████╔╝█████╗     ██║█████╗██║   ██║   "));
+  tft.println(F("██╔═══╝ ██╔══╝     ██║╚════╝██║   ██║   "));
+  tft.println(F("██║     ███████╗   ██║      ██║   ██║   "));
+  tft.println(F("╚═╝     ╚══════╝   ╚═╝      ╚═╝   ╚═╝   "));
 }
 
 void showCurrentScreen(bool forceRefresh = false) {
   switch (currentScreen) {
-    case 0: titleScreen(); break;
-    case 1: screen_MQTT(); break;
+    case 0: screen_MQTT(); break;
+    case 1: titleScreen(); break;
     case 2: screen_Temperature(); break;
     case 3: screen_Humidity(); break;
     case 4: screen_Light(); break;
@@ -208,7 +212,7 @@ void loop() {
 
   if (digitalRead(WIO_KEY_A) == LOW) {
     delay(300);
-    currentScreen = (currentScreen + 1) % 5; // To cycle through screens
+    currentScreen = (currentScreen + 1) % 6; // To cycle through screens
     showCurrentScreen(true);
   }
 
