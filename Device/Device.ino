@@ -151,13 +151,24 @@ void screenLoudnes() {
   }
 }
 
+void titleScreen() {
+  Serial.println(F("██████╗  ███████╗████████╗   ██╗████████╗"));
+  Serial.println(F("██╔══██╗██╔════╝╚══██╔══╝   ██║╚══██╔══╝"));
+  Serial.println(F("██████╔╝█████╗     ██║█████╗██║   ██║   "));
+  Serial.println(F("██╔═══╝ ██╔══╝     ██║╚════╝██║   ██║   "));
+  Serial.println(F("██║     ███████╗   ██║      ██║   ██║   "));
+  Serial.println(F("╚═╝     ╚══════╝   ╚═╝      ╚═╝   ╚═╝   "));
+}
+
 void showCurrentScreen(bool forceRefresh = false) {
   switch (currentScreen) {
-    case 0: screen_MQTT(); break;
-    case 1: screen_Temperature(); break;
-    case 2: screen_Humidity(); break;
-    case 3: screen_Light(); break;
-    case 4: screenLoudnes(); break;
+    case 0: titleScreen(); break;
+    case 1: screen_MQTT(); break;
+    case 2: screen_Temperature(); break;
+    case 3: screen_Humidity(); break;
+    case 4: screen_Light(); break;
+    case 5: screenLoudnes(); break;
+    
   }
 }
 
