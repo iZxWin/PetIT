@@ -151,13 +151,28 @@ void screenLoudnes() {
   }
 }
 
+void titleScreen() {
+  tft.fillScreen(TFT_BLACK);
+  tft.setCursor(50, 50);
+  tft.setTextSize(1.9);
+
+  tft.println(F(" ____  _____  _____   ____ _____ "));
+  tft.println(F("         |  _ \\| ____|_   _| |_  _||_  _|"));
+  tft.println(F("         | |_) |  _|   | |_____| |   | |  "));
+  tft.println(F("         |  __/| |___  | |_____| |   | |  "));
+  tft.println(F("         |_|   |_____| |_|    |___|  |_|  "));
+  tft.println(F("                                 "));
+}
+
 void showCurrentScreen(bool forceRefresh = false) {
   switch (currentScreen) {
     case 0: screen_MQTT(); break;
-    case 1: screen_Temperature(); break;
-    case 2: screen_Humidity(); break;
-    case 3: screen_Light(); break;
-    case 4: screenLoudnes(); break;
+    case 1: titleScreen(); break;
+    case 2: screen_Temperature(); break;
+    case 3: screen_Humidity(); break;
+    case 4: screen_Light(); break;
+    case 5: screenLoudnes(); break;
+    
   }
 }
 
@@ -197,7 +212,7 @@ void loop() {
 
   if (digitalRead(WIO_KEY_A) == LOW) {
     delay(300);
-    currentScreen = (currentScreen + 1) % 5; // To cycle through screens
+    currentScreen = (currentScreen + 1) % 6; // To cycle through screens
     showCurrentScreen(true);
   }
 
