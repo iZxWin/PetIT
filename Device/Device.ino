@@ -67,11 +67,7 @@ void updateSensorData() {
   lightValue = analogRead(A0);
   client.publish("petit/sensor/light", String(lightValue).c_str());
 
-
   loudnessValue = analogRead(A1);
-
-  // error handling to check if the sensor is connected or not assuming the sensor should return a value between 10 and 1015
-
   if (loudnessValue < 10 || loudnessValue > 1015) {
     loudnessError = true;
     Serial.println("Warning: Possible error reading loudness sensor");
@@ -138,7 +134,6 @@ void screenLoudnes() {
   tft.setTextSize(2);
 
   if (loudnessError) {
-    // error handling for the Loudness
     tft.setTextColor(TFT_RED);
     tft.println("Loudness Error!");
     tft.setTextColor(TFT_WHITE);
@@ -172,18 +167,16 @@ void titleScreen() {
   tft.println(F("     Shohil Balaji          Leonard Blomdhal"));
   tft.println(F("                                   "));
   tft.println(F("                  Amil Misra"));
-
 }
 
 void showCurrentScreen(bool forceRefresh = false) {
   switch (currentScreen) {
-    case 0: screen_MQTT(); break;
-    case 1: titleScreen(); break;
+    case 0: titleScreen(); break;
+    case 1: screen_MQTT(); break;
     case 2: screen_Temperature(); break;
-    case 3: screen_Humidity(); break;
-    case 4: screen_Light(); break;
-    case 5: screenLoudnes(); break;
-    
+    case 3: screen_Light(); break;
+    case 4: screenLoudnes(); break;
+    case 5: screen_Humidity(); break;
   }
 }
 
@@ -205,8 +198,9 @@ void setup() {
 
   pinMode(WIO_KEY_A, INPUT_PULLUP);
 
-  updateSensorData();         // Read initial values
-  showCurrentScreen(true);    // Show initial screen
+  updateSensorData();
+  currentScreen = 0;           // Start with title screen
+  showCurrentScreen(true);
 }
 
 void loop() {
@@ -218,17 +212,16 @@ void loop() {
   if (millis() - lastUpdate > updateInterval) {
     updateSensorData();
     lastUpdate = millis();
-    if (currentScreen != 0) showCurrentScreen(true);  // Refresh non-MQTT screens
+    if (currentScreen != 0) showCurrentScreen(true);  // Refresh non-title screens
   }
 
   if (digitalRead(WIO_KEY_A) == LOW) {
     delay(300);
-    currentScreen = (currentScreen + 1) % 6; // To cycle through screens
+    currentScreen = (currentScreen + 1) % 6; // 6 screens in total
     showCurrentScreen(true);
   }
 
-  if (currentScreen == 0) {
-    // Refresh MQTT screen regularly
+  if (currentScreen == 1) {
     tft.fillRect(20, 90, 300, 50, TFT_BLACK);
     tft.setCursor(20, 90);
     tft.setTextColor(client.connected() ? TFT_GREEN : TFT_RED);
