@@ -162,6 +162,13 @@ void titleScreen() {
   tft.println(F("         |  __/| |___  | |_____| |   | |  "));
   tft.println(F("         |_|   |_____| |_|    |___|  |_|  "));
   tft.println(F("                                 "));
+
+  tft.println(F("  Authors:"));
+  tft.setCursor(20, 150);
+  tft.println(F("  Omar Moussa            Amil Misra"));
+  tft.println(F("  Shohil Balaji          Leonard Blomdhal"));
+  tft.println(F("  Miguel Rotunno"));
+
 }
 
 void showCurrentScreen(bool forceRefresh = false) {
