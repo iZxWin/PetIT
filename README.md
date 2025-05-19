@@ -65,13 +65,56 @@ On some READMEs, you may see small images that convey metadata, such as whether 
 Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
 
 ## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+
+### Requirements
+
+- Python 3.10+ (for the application)
+- pip (Python package manager)
+- Arduino IDE (for uploading code to the Wio Terminal)
+- Wio Terminal (or a compatible device)
+- Internet connection (for MQTT and WiFi features)
+
+-- Python Application Setup
+
+1. Clone the repository:
+   git clone https://git.chalmers.se/courses/dit113/2025/group-23/pet-it.git
+
+2. Install Python dependencies:
+   pip install customtkinter paho-mqtt
+
+3. Run the application.py file:
+
+-- Device (Wio Terminal) Setup
+
+1. Open `Device/PetIt.ino` in the Arduino IDE
+2. Install the required Arduino libraries:
+   - TFT_eSPI
+   - Grove_Temperature_And_Humidity_Sensor
+   - rpcWiFi
+   - PubSubClient
+3. Connect your Wio Terminal
+
+-- Your Pet-IT system should be ready to use!
 
 ## Usage
 Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
 
 ## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+We are committed to ensuring your experience with Pet-It is smooth and productive. If you encounter any issues or have questions:
+
+- Product Support:  
+  Please contact our support team at [support@pet-it.com] for personalized assistance.
+
+- Documentation:  
+  Refer to the official [Wio Terminal documentation](https://wiki.seeedstudio.com/Wio-Terminal-Getting-Started/) (This is incase the customer is having issues with your sensors)
+
+- Community:  
+  You can also reach out to our user community or check the FAQ section on our website.
+
+- Raising an Issue:
+  You can also alternatively raise an issue on our website which is then immediatly forwarded to our staff. (Monday - Friday) (9am - 8pm)
+
+We value your feedback and are here to help you get the most out of Pet-It! 
 
 ## Roadmap
 If you have ideas for releases in the future, it is a good idea to list them in the README.
