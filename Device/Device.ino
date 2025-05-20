@@ -129,6 +129,7 @@ void screen_Temperature() {
 
 void screen_Humidity() {
   uint16_t circleColor;
+  float humidity =  temp_hum_val[0];
   if (humidity < 30) {
     circleColor = TFT_BLUE; // Too dry
   } else if (humidity > 60) {
