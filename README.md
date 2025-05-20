@@ -1,57 +1,5 @@
 # Pet-IT
 
-
-
-## Getting started
-
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
-
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
-
-## Add your files
-
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
-
-```
-cd existing_repo
-git remote add origin https://git.chalmers.se/courses/dit113/2025/group-23/pet-it.git
-git branch -M main
-git push -uf origin main
-```
-
-## Integrate with your tools
-
-- [ ] [Set up project integrations](https://git.chalmers.se/courses/dit113/2025/group-23/pet-it/-/settings/integrations)
-
-## Collaborate with your team
-
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
-
-## Test and Deploy
-
-Use the built-in continuous integration in GitLab.
-
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
-
-***
-
-# Editing this README
-
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
-
-## Suggestions for a good README
-
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
-
 ## Name
 Pet-It
 
@@ -74,15 +22,33 @@ Depending on what you are making, it can be a good idea to include screenshots o
 - Wio Terminal (or a compatible device)
 - Internet connection (for MQTT and WiFi features)
 
+-- Mqtt setup
+
+- Use the website https://mosquitto.org/download/ to help you install mosquitto based on your system
+
+- Now create a plain text file on your Desktop folder and name it to "mosquitto.conf"
+
+- Paste this text onto the file and the save it
+
+  listener 1883 0.0.0.0
+  allow_anonymous true
+
+- Once you have installed mosquitto using the link onto your system run this with the respective file paths on to your windows powershell or respective system terminal (mosquitto.exe should be found under Program Files then inside a folder mosquitto)
+
+  "C:\Your path for mosquitto.exe" -v -c "C:\Your path for mosquitto.conf.txt"
+
+
 -- Python Application Setup
 
 1. Clone the repository:
    git clone https://git.chalmers.se/courses/dit113/2025/group-23/pet-it.git
 
 2. Install Python dependencies:
-   pip install customtkinter paho-mqtt
+   pip install customtkinter paho-
+   
+3. Get THE IP of the current system that you are running the code with (this can usually be found by running "ipconfig" on your command line on your system). And paste it onto the variable "mqtt_broker" under the mqtt_sub.py file
 
-3. Run the application.py file:
+4. Run the application.py file:
 
 -- Device (Wio Terminal) Setup
 
@@ -93,6 +59,7 @@ Depending on what you are making, it can be a good idea to include screenshots o
    - rpcWiFi
    - PubSubClient
 3. Connect your Wio Terminal
+
 
 -- Your Pet-IT system should be ready to use!
 
