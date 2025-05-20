@@ -14,7 +14,7 @@ Depending on what you are making, it can be a good idea to include screenshots o
 
 ## Installation
 
-### Requirements
+- Requirements
 
 - Python 3.10+ (for the application)
 - pip (Python package manager)
@@ -64,7 +64,59 @@ Depending on what you are making, it can be a good idea to include screenshots o
 -- Your Pet-IT system should be ready to use!
 
 ## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+
+Once you have completed the installation and setup steps, you can use Pet-IT to monitor your study environment and manage your tasks. Here’s how to use the main features:
+
+1. Start the Application
+
+Open a terminal in the `Application` folder and run:
+
+  python application.py
+
+This will launch the Pet-IT graphical interface.
+
+2. Main Menu
+
+You will see three main options:
+- Sensors: View real-time data from your environment.
+- Focus Timer: Set a study timer for 15, 30, or 60 minutes.
+- Task Manager: Add, complete, and delete your study tasks.
+
+3. Viewing Sensor Data
+
+Click Sensors to access:
+- Temperature: Shows the current room temperature.
+- Humidity: Displays the current humidity percentage.
+- Light Intensity: Indicates if the room is dim, normal, or bright.
+- Loudness: Shows the current noise level and the highest recorded during your session.
+
+Sensor values update frequently.
+
+4. Using the Focus Timer
+
+Click Focus Timer to:
+- Choose a timer (15, 30, or 60 minutes).
+- Start, pause, resume, or cancel your session.
+- The timer will display the remaining time and notify you when the session ends.
+
+5. Managing Tasks
+
+Click Task Manager to:
+- Add new tasks (up to 150 characters).
+- Mark tasks as complete or delete them.
+- View active and completed tasks in separate columns.
+
+All tasks are saved automatically and loaded the next time you start the app.
+
+Example session:
+
+1. Start the app:  
+   `python application.py`
+2. Click Sensors to check if your environment is optimal for studying.
+3. Set a Focus Timer for 30 minutes.
+4. Add your study goals in the Task Manager and mark them as you complete them.
+
+Now you can enjoy a more productive and informed study session with Pet-IT!
 
 ## Support
 We are committed to ensuring your experience with Pet-It is smooth and productive. If you encounter any issues or have questions:
