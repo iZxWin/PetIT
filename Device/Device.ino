@@ -2,7 +2,7 @@
 #include "Grove_Temperature_And_Humidity_Sensor.h"
 #include <rpcWiFi.h>
 #include <PubSubClient.h>
-#inclde <JPEGDecoder.h>
+#include <JPEGDecoder.h>
 
 // Create TFT object
 TFT_eSPI tft;
@@ -128,13 +128,31 @@ void screen_Temperature() {
 }
 
 void screen_Humidity() {
+  uint16_t circleColor;
+  if (humidity < 30) {
+    circleColor = TFT_BLUE; // Too dry
+  } else if (humidity > 60) {
+    circleColor = TFT_RED;  // Too humid
+  } else {
+    circleColor = TFT_GREEN; // Comfortable
+  }
+
+  // Clear screen
   tft.fillScreen(TFT_BLACK);
-  tft.setCursor(20, 50);
+
+  // Draw circle
+  int centerX = 120;  // screen center X
+  int centerY = 90;   // screen center Y
+  int radius = 60;
+
+  tft.fillCircle(centerX, centerY, radius, circleColor);
+
+  // Draw humidity text in center of circle
   tft.setTextColor(TFT_WHITE);
   tft.setTextSize(2);
-  tft.print("Humidity: ");
-  tft.print(temp_hum_val[0]);
-  tft.println(" %");
+  tft.setCursor(centerX - 30, centerY - 8); // roughly centered
+  tft.print(humidity, 1); // 1 decimal place
+  tft.print(" %");
 }
 
 
