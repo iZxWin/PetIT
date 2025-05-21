@@ -6,9 +6,6 @@ Pet-It
 ## Description
 Our product is aimed to help students study to the best they can giving them extremely valuable information about the surroundings where they study, all while allowing them to set study timers, set up their tasks to do. The student can recieve information such as the room's temperature, humidity or noise levels so that they can regulate their environment to study more efficiently.  
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
-
 ## Visuals
 Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
 
@@ -141,13 +138,12 @@ We value your feedback and are here to help you get the most out of Pet-It!
 The Pet-IT administration is currently not open to contributions.
 
 ## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
 
-1. Amil Misra - Developer
-2. Miguel Rotunno - Developer
-3. Omar Moussa - Developer and scrum master
-4. Shohil Balaji - Developer
-5. Leonard Blomdhal - Developer
+1. Amil Misra - Developer - Who did the pipeline and the task manager. 
+2. Miguel Rotunno - Developer - Who did focus session timer as well as work with different sensors and mqtt connection. 
+3. Omar Moussa - Developer and scrum master - Who did work on the temperature and humidity, and light sensors as well as on the mqtt connection and the wio terminal. 
+4. Shohil Balaji - Developer - Who did documentation in gitlab and functionality to buttons of the GUI. 
+5. Leonard Blomdhal - Developer - Who did git workflow management and code for the loudness sensor, documentation and dividing up the project into sprints/milestones. 
 
 Acknowledgments:
 
