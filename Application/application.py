@@ -176,8 +176,8 @@ def display_loudness():
 
     def update_loudness():
         """Fetch and update the loudness data on the label."""
-        current_loudness = get_loudness_data()
-        if current_loudness >= highest_dB:
+        current_loudness = int(get_loudness_data())
+        if current_loudness >= highest_dB or highest_dB == None:
             highest_dB = current_loudness
         if highest_dB is not None:
             if highest_dB <= 45:
