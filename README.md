@@ -137,7 +137,7 @@ We value your feedback and are here to help you get the most out of Pet-It!
 
 The Pet-IT administration is currently not open to contributions.
 
-## Authors and acknowledgment
+## Authors and Acknowledgments
 
 1. Amil Misra - Developer - Who did the pipeline and the task manager. 
 2. Miguel Rotunno - Developer - Who did focus session timer as well as work with different sensors and mqtt connection. 
