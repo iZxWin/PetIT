@@ -2,17 +2,16 @@
 #include "Grove_Temperature_And_Humidity_Sensor.h"
 #include <rpcWiFi.h>
 #include <PubSubClient.h>
-#include <JPEGDecoder.h>
 
 // Create TFT object
 TFT_eSPI tft;
 
 // WiFi credentials
-const char* ssid = "RefreX";
-const char* password = "omar1234";
+const char* ssid = "iPhone de Miguel";
+const char* password = "chocolate";
 
 // MQTT server settings
-const char* mqtt_server = "172.20.10.2";
+const char* mqtt_server = "172.20.10.7";
 const int mqtt_port = 1883;
 const char* mqtt_topic = "wio/messages";
 
@@ -68,11 +67,7 @@ void updateSensorData() {
   lightValue = analogRead(A0);
   client.publish("petit/sensor/light", String(lightValue).c_str());
 
-
   loudnessValue = analogRead(A1);
-
-  // error handling to check if the sensor is connected or not assuming the sensor should return a value between 10 and 1015
-
   if (loudnessValue < 10 || loudnessValue > 1015) {
     loudnessError = true;
     Serial.println("Warning: Possible error reading loudness sensor");
@@ -97,128 +92,111 @@ void screen_MQTT() {
 }
 
 void screen_Temperature() {
-  float temperature = temp_hum_val[1]; //temperature value
-
-  // Color picker depending on temp
-  uint16_t triangleColor;
-  if (temperature < 18) {
-    triangleColor = TFT_BLUE; // Too cold
-  } else if (temperature > 26) {
-    triangleColor = TFT_RED;  // Too hot
-  } else {
-    triangleColor = TFT_GREEN; // Comfortable
-  }
-
-  // Clear screen
   tft.fillScreen(TFT_BLACK);
-
-  // Draw triangle
-  int x0 = 60, y0 = 120;   // Bottom-left, co-ordinates, Type of triangle: ^
-  int x1 = 180, y1 = 120;  // Bottom-right, co-ordinates 
-  int x2 = 120, y2 = 60;   // Top, co-ordinates         
-
-  tft.fillTriangle(x0, y0, x1, y1, x2, y2, triangleColor);
-
-  // Draw temperature text in the center of triangle
+  tft.fillRect(10, 50,20,20, TFT_GREEN);
+  tft.setCursor(35, 51);
   tft.setTextColor(TFT_WHITE);
   tft.setTextSize(2);
-  tft.setCursor(105, 90); // almost center of triangle
-  tft.print(temperature, 1); // 1 decimal
-  tft.print(" C"); //unit
+  tft.print("Temp: ");
+  tft.print(temp_hum_val[1]);
+  tft.println(" C");
 }
 
 void screen_Humidity() {
-  uint16_t circleColor;
-  float humidity =  temp_hum_val[0];
-  if (humidity < 30) {
-    circleColor = TFT_BLUE; // Too dry
-  } else if (humidity > 60) {
-    circleColor = TFT_RED;  // Too humid
-  } else {
-    circleColor = TFT_GREEN; // Comfortable
-  }
-
-  // Clear screen
   tft.fillScreen(TFT_BLACK);
-
-  // Draw circle
-  int centerX = 120;  // screen center X
-  int centerY = 90;   // screen center Y
-  int radius = 60;
-
-  tft.fillCircle(centerX, centerY, radius, circleColor);
-
-  // Draw humidity text in center of circle
+  tft.setCursor(37, 50);
   tft.setTextColor(TFT_WHITE);
   tft.setTextSize(2);
-  tft.setCursor(centerX - 30, centerY - 8); // roughly centered
-  tft.print(humidity, 1); // 1 decimal place
-  tft.print(" %");
-}
 
+  if (temp_hum_val[0]<=20){
+      tft.fillRect(10, 50,20,20, TFT_RED);
+  }
+  else if(temp_hum_val[0]>60){
+    tft.fillRect(10, 50,20,20, TFT_RED);
+  } else {
+    tft.fillRect(10, 50,20,20, TFT_GREEN);
+
+  }
+  tft.print("Humidity: ");
+  tft.print(temp_hum_val[0]);
+  tft.println(" %");
+}
 
 void screen_Light() {
   tft.fillScreen(TFT_BLACK);
-  tft.setCursor(20, 50);
+  tft.setCursor(37, 50);
   tft.setTextColor(TFT_WHITE);
   tft.setTextSize(2);
   tft.print("Light: ");
   tft.println(lightValue);
 
   if (lightValue < 300) {
-    tft.println("It's dark");
-    tft.fillScreen(TFT_BLACK);
-    showImage("/dark.jpg");
-    
-  } else if (lightValue > 700) {
-    tft.println("It's bright");
-    tft.fillScreen(TFT_BLACK);
-    showImage("/bright.jpg");
+    //tft.println("It's dark");
+    tft.fillRect(10, 50,20,20, TFT_RED);
+  } else if (lightValue > 600) {
+    //tft.println("It's bright");
+    tft.fillRect(10, 50,20,20, TFT_WHITE);
   } else {
-    tft.println("It's normal");
-    tft.fillScreen(TFT_BLACK);
-    showImage("/normal.jpg");
+    //tft.println("It's normal");
+    tft.fillRect(10, 50,20,20, TFT_GREEN);
   }
-}
-
-void showImage(const char *filename) {
-    int x = (tft.width() - JpegDec.width) / 2;
-    int y = (tft.height() - JpegDec.height) / 2 + 30;
-
-    int row = 0;
-    while (JpegDec.read()) {  // Read each row
-      // Draw the current row at (x, y + row)
-      tft.pushImage(x, y + row, JpegDec.width, 1, JpegDec.pImage);
-      row++;
-    }
 }
 
 void screenLoudnes() {
   tft.fillScreen(TFT_BLACK);
-  tft.setCursor(20, 50);
+  tft.setCursor(40, 50);
   tft.setTextSize(2);
 
   if (loudnessError) {
-    // error handling for the Loudness
     tft.setTextColor(TFT_RED);
     tft.println("Loudness Error!");
     tft.setTextColor(TFT_WHITE);
     tft.println("Check sensor or pin.");
   } else {
     tft.setTextColor(TFT_WHITE);
+    if (loudnessValue - 110 > 65){
+      tft.fillRect(10, 50,20,20, TFT_RED);
+    }
+    else {
+      tft.fillRect(10, 50,20,20, TFT_GREEN);
+    }
     tft.print("Loudness: ");
-    tft.print(loudnessValue);
+    tft.print(loudnessValue-110);
     tft.println(" dB");
   }
 }
 
+void titleScreen() {
+  tft.fillScreen(TFT_BLACK);
+  tft.setCursor(50, 50);
+  tft.setTextSize(1.9);
+
+  tft.println(F(" ____  _____  _____   ____ _____ "));
+  tft.println(F("         |  _ \\| ____|_   _| |_  _||_  _|"));
+  tft.println(F("         | |_) |  _|   | |_____| |   | |  "));
+  tft.println(F("         |  __/| |___  | |_____| |   | |  "));
+  tft.println(F("         |_|   |_____| |_|    |___|  |_|  "));
+  tft.println(F("                                 "));
+
+  tft.setTextSize(1.8);
+  tft.setCursor(100, 130);
+  tft.println(F("  Authors:"));
+  tft.setCursor(20, 160);
+  tft.println(F("  Omar Moussa            Miguel Rotunno"));
+  tft.println(F("                                   "));
+  tft.println(F("     Shohil Balaji          Leonard Blomdhal"));
+  tft.println(F("                                   "));
+  tft.println(F("                  Amil Misra"));
+}
+
 void showCurrentScreen(bool forceRefresh = false) {
   switch (currentScreen) {
-    case 0: screen_MQTT(); break;
-    case 1: screen_Temperature(); break;
-    case 2: screen_Humidity(); break;
+    case 0: titleScreen(); break;
+    case 1: screen_MQTT(); break;
+    case 2: screen_Temperature(); break;
     case 3: screen_Light(); break;
     case 4: screenLoudnes(); break;
+    case 5: screen_Humidity(); break;
   }
 }
 
@@ -240,8 +218,9 @@ void setup() {
 
   pinMode(WIO_KEY_A, INPUT_PULLUP);
 
-  updateSensorData();         // Read initial values
-  showCurrentScreen(true);    // Show initial screen
+  updateSensorData();
+  currentScreen = 0;           // Start with title screen
+  showCurrentScreen(true);
 }
 
 void loop() {
@@ -253,17 +232,16 @@ void loop() {
   if (millis() - lastUpdate > updateInterval) {
     updateSensorData();
     lastUpdate = millis();
-    if (currentScreen != 0) showCurrentScreen(true);  // Refresh non-MQTT screens
+    if (currentScreen != 0) showCurrentScreen(true);  // Refresh non-title screens
   }
 
   if (digitalRead(WIO_KEY_A) == LOW) {
     delay(300);
-    currentScreen = (currentScreen + 1) % 5; // To cycle through screens
+    currentScreen = (currentScreen + 1) % 6; // 6 screens in total
     showCurrentScreen(true);
   }
 
-  if (currentScreen == 0) {
-    // Refresh MQTT screen regularly
+  if (currentScreen == 1) {
     tft.fillRect(20, 90, 300, 50, TFT_BLACK);
     tft.setCursor(20, 90);
     tft.setTextColor(client.connected() ? TFT_GREEN : TFT_RED);
