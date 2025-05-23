@@ -139,11 +139,11 @@ The Pet-IT administration is currently not open to contributions.
 
 ## Authors and Acknowledgments
 
-1. Amil Misra - Developer - Who did the pipeline and the task manager. 
+1. Amil Misra - Developer - Who did the pipeline and the task manager, icons on the Wio terminal as well as some initial mqtt code. 
 2. Miguel Rotunno - Developer - Who did focus session timer as well as work with different sensors and mqtt connection. 
-3. Omar Moussa - Developer and scrum master - Who did work on the temperature and humidity, and light sensors as well as on the mqtt connection and the wio terminal. 
-4. Shohil Balaji - Developer - Who did documentation in gitlab and functionality to buttons of the GUI. 
-5. Leonard Blomdhal - Developer - Who did git workflow management and code for the loudness sensor, documentation and dividing up the project into sprints/milestones. 
+3. Omar Moussa - Developer and scrum master - Who did c++ code for the sensors as well as the mqtt connection and the screens on the Wio terminal as well as contributing to the aesthetics of it. 
+4. Shohil Balaji - Developer - Who did documentation in gitlab and functionality to buttons of the GUI. He also did the README, final bug fixes and aesthetics for the GUI. 
+5. Leonard Blomdhal - Developer - Who did code for sensors, in particular the loudness sensor, documentation in gitlab and dividing up the project into sprints/milestones. 
 
 Acknowledgments:
 
