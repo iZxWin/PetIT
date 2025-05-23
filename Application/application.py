@@ -4,6 +4,8 @@ from PIL import Image  # For loading images
 from mqtt_sub import start_mqtt, get_temperature_data, get_humidity_data, get_loudness_data, get_light_data  # Import MQTT functions and variables
 import time  # For polling MQTT data
 import json
+import threading
+import itertools
 
 WIDTH = 800
 HEIGHT = 600
@@ -42,6 +44,39 @@ def clear_main_frame():
     for widget in main_frame.winfo_children():
         widget.destroy()
 
+def show_timer_popup():
+    popup = ctk.CTkToplevel(root)
+    popup.title("Timer Finished")
+    popup.geometry("350x200")
+    popup.configure(fg_color="white")
+    popup.lift() #to make sure the popup is on top of the main window
+    popup.grab_set()
+    label = ctk.CTkLabel(popup, text="Focus session complete!", font=("Arial", 22, "bold"), text_color="green")
+    label.pack(pady=30)
+
+    def close_popup():
+        popup.destroy()
+        focus_timer()  # Return to the timer menu
+
+    ok_button = ctk.CTkButton(popup, text="OK", command=close_popup, width=100)
+    ok_button.pack(pady=10)
+
+    animate_popup(popup)
+
+def animate(label, popup, colors):
+    try:
+        label.configure(text_color=next(colors))
+        popup.after(300, lambda: animate(label, popup, colors))
+    except Exception:
+        #This is a simple way to stop the animation if the popup is closed
+        pass  
+
+def animate_popup(popup):
+    colors = itertools.cycle(["green", "blue", "orange", "red"])
+    label = popup.winfo_children()[0]
+    animate(label, popup, colors)
+
+
 def update_timer():
     global time_left, timer_display, timer_id, timer_running
 
@@ -59,6 +94,7 @@ def update_timer():
     elif time_left == 0:
         timer_display.configure(text="00:00")
         print("\nTimer finished")
+        show_timer_popup()  # Show the popup when the timer finishes
         timer_running = False 
 
 def start_timer(duration):
@@ -303,21 +339,19 @@ def refresh_task_list(task_list_frame):
     for widget in task_list_frame.winfo_children():
         widget.destroy()
     
-    # Labels for the two columns
+    #Labels for the two columns
     active_label = ctk.CTkLabel(task_list_frame, text="Active Tasks", font=("Arial", 16, "bold"), text_color="black")
-    active_label.grid(row=0, column=0, padx=20, pady=(0, 10), sticky="w")  #".grid(...)" to place in the column. 
+    active_label.grid(row=0, column=0, padx=(40, 20), pady=(0, 10), sticky="w")  # More left padding
 
     completed_label = ctk.CTkLabel(task_list_frame, text="Completed Tasks", font=("Arial", 16, "bold"), text_color="black")
-    completed_label.grid(row=0, column=5, padx=20, pady=(0, 10), sticky="w")
+    completed_label.grid(row=0, column=2, padx=(40, 20), pady=(0, 10), sticky="w")
 
-    # Active Tasks
-    i = 0
-    for task in tasks:
+    for i, task in enumerate(tasks):
         task_label = ctk.CTkLabel(task_list_frame, text=task, text_color="black", anchor="w")
-        task_label.grid(row=i+1, column=0, padx=5, pady=5, sticky="w")
+        task_label.grid(row=i+1, column=0, padx=(40, 10), pady=5, sticky="w")
 
         button_frame = ctk.CTkFrame(task_list_frame, fg_color="transparent")
-        button_frame.grid(row=i+1, column=1, sticky="e", padx=5)
+        button_frame.grid(row=i+1, column=1, sticky="w", padx=5)
 
         complete_button = ctk.CTkButton(button_frame, text="Complete", width=70, command=lambda t=task: mark_completed(t, task_list_frame), fg_color="green")
         complete_button.pack(side="left", padx=2)
@@ -325,18 +359,12 @@ def refresh_task_list(task_list_frame):
         delete_button = ctk.CTkButton(button_frame, text="Delete", width=70, command=lambda t=task: delete_task(t, task_list_frame), fg_color="#802121")
         delete_button.pack(side="left", padx=2)
 
-        i = i + 1 #enumerated so that we can place them on the "grid", increase index to move further down
-
-    # Completed Tasks
-    j = 0
-    for task in completed_tasks:
+    for j, task in enumerate(completed_tasks):
         completed_task_label = ctk.CTkLabel(task_list_frame, text=task, text_color="gray", anchor="w")
-        completed_task_label.grid(row=j+1, column=12, padx=5, pady=5, sticky="w")
+        completed_task_label.grid(row=j+1, column=2, padx=(40, 10), pady=5, sticky="w")
 
         delete_button = ctk.CTkButton(task_list_frame, text="Delete", width=70, command=lambda t=task: delete_task(t, task_list_frame), fg_color="#802121")
-        delete_button.grid(row=j+1, column=13, sticky="e", padx=5)
-
-        j = j + 1
+        delete_button.grid(row=j+1, column=3, sticky="w", padx=5)
 
 
 
