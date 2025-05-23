@@ -53,7 +53,12 @@ def show_timer_popup():
     popup.grab_set()
     label = ctk.CTkLabel(popup, text="Focus session complete!", font=("Arial", 22, "bold"), text_color="green")
     label.pack(pady=30)
-    ok_button = ctk.CTkButton(popup, text="OK", command=popup.destroy, width=100)
+
+    def close_popup():
+        popup.destroy()
+        focus_timer()  # Return to the timer menu
+
+    ok_button = ctk.CTkButton(popup, text="OK", command=close_popup, width=100)
     ok_button.pack(pady=10)
 
     animate_popup(popup)
@@ -334,21 +339,19 @@ def refresh_task_list(task_list_frame):
     for widget in task_list_frame.winfo_children():
         widget.destroy()
     
-    # Labels for the two columns
+    #Labels for the two columns
     active_label = ctk.CTkLabel(task_list_frame, text="Active Tasks", font=("Arial", 16, "bold"), text_color="black")
-    active_label.grid(row=0, column=0, padx=20, pady=(0, 10), sticky="w")  #".grid(...)" to place in the column. 
+    active_label.grid(row=0, column=0, padx=(40, 20), pady=(0, 10), sticky="w")  # More left padding
 
     completed_label = ctk.CTkLabel(task_list_frame, text="Completed Tasks", font=("Arial", 16, "bold"), text_color="black")
-    completed_label.grid(row=0, column=5, padx=20, pady=(0, 10), sticky="w")
+    completed_label.grid(row=0, column=2, padx=(40, 20), pady=(0, 10), sticky="w")
 
-    # Active Tasks
-    i = 0
-    for task in tasks:
+    for i, task in enumerate(tasks):
         task_label = ctk.CTkLabel(task_list_frame, text=task, text_color="black", anchor="w")
-        task_label.grid(row=i+1, column=0, padx=5, pady=5, sticky="w")
+        task_label.grid(row=i+1, column=0, padx=(40, 10), pady=5, sticky="w")
 
         button_frame = ctk.CTkFrame(task_list_frame, fg_color="transparent")
-        button_frame.grid(row=i+1, column=1, sticky="e", padx=5)
+        button_frame.grid(row=i+1, column=1, sticky="w", padx=5)
 
         complete_button = ctk.CTkButton(button_frame, text="Complete", width=70, command=lambda t=task: mark_completed(t, task_list_frame), fg_color="green")
         complete_button.pack(side="left", padx=2)
@@ -356,18 +359,12 @@ def refresh_task_list(task_list_frame):
         delete_button = ctk.CTkButton(button_frame, text="Delete", width=70, command=lambda t=task: delete_task(t, task_list_frame), fg_color="#802121")
         delete_button.pack(side="left", padx=2)
 
-        i = i + 1 #enumerated so that we can place them on the "grid", increase index to move further down
-
-    # Completed Tasks
-    j = 0
-    for task in completed_tasks:
+    for j, task in enumerate(completed_tasks):
         completed_task_label = ctk.CTkLabel(task_list_frame, text=task, text_color="gray", anchor="w")
-        completed_task_label.grid(row=j+1, column=12, padx=5, pady=5, sticky="w")
+        completed_task_label.grid(row=j+1, column=2, padx=(40, 10), pady=5, sticky="w")
 
         delete_button = ctk.CTkButton(task_list_frame, text="Delete", width=70, command=lambda t=task: delete_task(t, task_list_frame), fg_color="#802121")
-        delete_button.grid(row=j+1, column=13, sticky="e", padx=5)
-
-        j = j + 1
+        delete_button.grid(row=j+1, column=3, sticky="w", padx=5)
 
 
 
