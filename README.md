@@ -6,12 +6,8 @@ Pet-It
 ## Description
 Our product is aimed to help students study to the best they can giving them extremely valuable information about the surroundings where they study, all while allowing them to set study timers, set up their tasks to do. The student can recieve information such as the room's temperature, humidity or noise levels so that they can regulate their environment to study more efficiently.  
 
-<<<<<<< HEAD
-=======
-
->>>>>>> ae2fec814b4517c854f7e59c6bfb4b1fe7f90f45
 ## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+(https://youtu.be/CZbfRb6Mw7o)
 
 ## Installation
 
