@@ -205,15 +205,17 @@ def display_humidity():
 def display_loudness():
     """Display the latest loudness data and update it continuously."""
     clear_main_frame()
+    highest_dB = 0
     label = ctk.CTkLabel(main_frame, text="Fetching Loudness...", font=("Helvetica", 25, "bold"), text_color="black")
     label.place(x=250, y=200)
     label_highest_dB = ctk.CTkLabel(main_frame, text="Fetching Highest Loudness...", font=("Helvetica", 25, "bold"), text_color="black")
     label_highest_dB.place(x=250, y=250)
 
     def update_loudness():
+        nonlocal highest_dB
         """Fetch and update the loudness data on the label."""
-        current_loudness = get_loudness_data()
-        if current_loudness >= highest_dB:
+        current_loudness = int(get_loudness_data())
+        if highest_dB is None or current_loudness >= highest_dB:
             highest_dB = current_loudness
         if highest_dB is not None:
             if highest_dB <= 45:
