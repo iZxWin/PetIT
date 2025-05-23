@@ -6,8 +6,6 @@ Pet-It
 ## Description
 Our product is aimed to help students study to the best they can giving them extremely valuable information about the surroundings where they study, all while allowing them to set study timers, set up their tasks to do. The student can recieve information such as the room's temperature, humidity or noise levels so that they can regulate their environment to study more efficiently.  
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
 
 ## Visuals
 Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
@@ -37,6 +35,7 @@ Depending on what you are making, it can be a good idea to include screenshots o
 
   "C:\Your path for mosquitto.exe" -v -c "C:\Your path for mosquitto.conf.txt"
 
+You will have to run this code every time you wish to use the sensors in order to transport your data.
 
 -- Python Application Setup
 
