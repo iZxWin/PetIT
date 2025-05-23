@@ -1,6 +1,6 @@
 import paho.mqtt.client as mqtt
 
-mqtt_broker = "172.20.10.2"
+mqtt_broker = "172.20.10.2" #Replace with your IP
 mqtt_port = 1883
 mqtt_topic_temp = "petit/sensor/temp"
 mqtt_topic_humidity = "petit/sensor/humidity"

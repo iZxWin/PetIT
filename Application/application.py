@@ -4,6 +4,8 @@ from PIL import Image  # For loading images
 from mqtt_sub import start_mqtt, get_temperature_data, get_humidity_data, get_loudness_data, get_light_data  # Import MQTT functions and variables
 import time  # For polling MQTT data
 import json
+import threading
+import itertools
 
 WIDTH = 800
 HEIGHT = 600
@@ -42,6 +44,34 @@ def clear_main_frame():
     for widget in main_frame.winfo_children():
         widget.destroy()
 
+def show_timer_popup():
+    popup = ctk.CTkToplevel(root)
+    popup.title("Timer Finished")
+    popup.geometry("350x200")
+    popup.configure(fg_color="white")
+    popup.lift() #to make sure the popup is on top of the main window
+    popup.grab_set()
+    label = ctk.CTkLabel(popup, text="Focus session complete!", font=("Arial", 22, "bold"), text_color="green")
+    label.pack(pady=30)
+    ok_button = ctk.CTkButton(popup, text="OK", command=popup.destroy, width=100)
+    ok_button.pack(pady=10)
+
+    animate_popup(popup)
+
+def animate(label, popup, colors):
+    try:
+        label.configure(text_color=next(colors))
+        popup.after(300, lambda: animate(label, popup, colors))
+    except Exception:
+        #This is a simple way to stop the animation if the popup is closed
+        pass  
+
+def animate_popup(popup):
+    colors = itertools.cycle(["green", "blue", "orange", "red"])
+    label = popup.winfo_children()[0]
+    animate(label, popup, colors)
+
+
 def update_timer():
     global time_left, timer_display, timer_id, timer_running
 
@@ -59,6 +89,7 @@ def update_timer():
     elif time_left == 0:
         timer_display.configure(text="00:00")
         print("\nTimer finished")
+        show_timer_popup()  # Show the popup when the timer finishes
         timer_running = False 
 
 def start_timer(duration):
